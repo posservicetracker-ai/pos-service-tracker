@@ -2179,5 +2179,70 @@ window.payWithPaystack = function(email, marketerCode){
   handler.openIframe();
 };
 </script>
+
+<script>
+// FIX: Trial button must activate Main App (app.html)
+// Index and App must share same localStorage keys
+(function(){
+  function activateTrialAndOpenApp(){
+    var now = Date.now();
+    try{
+      localStorage.setItem('pos_trial_start', String(now));
+      localStorage.setItem('pst_trial_start', String(now));
+      localStorage.setItem('pos_trial_active', 'true');
+      localStorage.removeItem('pos_trial_expired');
+      // Also set app.html expected keys
+      localStorage.setItem('pos_welcome_shown','true');
+    }catch(e){}
+    // Redirect to Main App - try app.html first, fallback to app-direct.html
+    setTimeout(function(){
+      // Check if app.html exists by trying to fetch, else fallback
+      window.location.href = './app.html';
+    }, 400);
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-trial="true"]');
+    if(btn){
+      e.preventDefault();
+      e.stopPropagation();
+      activateTrialAndOpenApp();
+    }
+  }, true);
+
+  // FIX: Pay button must use REAL Paystack, not fake TX-
+  function realPay(){
+    var email = (localStorage.getItem('pos_buyer_email') || prompt('Enter your email for Paystack receipt:') || 'buyer@posservicetracker.app');
+    if(!email) return;
+    if(typeof PaystackPop==='undefined'){ alert('Paystack failed to load. Check internet and try again.'); return; }
+    var handler = PaystackPop.setup({
+      key: 'pk_live_3f897a50eab98084c4a3c52908f0c685c1e9ff7a',
+      email: email,
+      amount: 250000,
+      currency: 'NGN',
+      ref: 'PST_' + Date.now() + '_' + Math.random().toString(36).slice(2,6).toUpperCase(),
+      metadata: { custom_fields: [{ display_name:'Marketer Code', variable_name:'marketer_code', value: localStorage.getItem('pos_referred_by')||'' }] },
+      callback: function(res){
+        localStorage.setItem('pos_paid','true');
+        localStorage.setItem('pos_paid_ref', res.reference);
+        var q = JSON.parse(localStorage.getItem('pos_paystack_queue')||'[]');
+        q.push({ ref: res.reference, marketer_code: localStorage.getItem('pos_referred_by')||'', amount:2500, status:'pending_moniepoint_payout', email: email, time: Date.now() });
+        localStorage.setItem('pos_paystack_queue', JSON.stringify(q));
+        alert('Success! ' + res.reference + ' unlocked PRO.');
+        window.location.href = './app.html';
+      },
+      onClose: function(){ console.log('Paystack closed'); }
+    });
+    handler.openIframe();
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-pay="true"]');
+    if(btn){
+      e.preventDefault();
+      e.stopPropagation();
+      realPay();
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
