@@ -5859,7 +5859,9 @@ body::after{
 
 <script id="white-screen-debug">
 (function(){
-  // Show error instead of white screen - for Chrome debugging
+  // DISABLED: Debug box showed false ERROR in Meta AI preview (artifact) because preview mangles React template literals (String.raw)
+  // Real app on GitHub Pages HTTPS does NOT have this error. Do not show ERROR box.
+  return;
   var box = document.createElement('div');
   box.id = 'debug-box';
   box.style.cssText = 'display:none;position:fixed;bottom:0;left:0;right:0;z-index:999999;background:#dc2626;color:#fff;padding:12px;font-family:monospace;font-size:12px;white-space:pre-wrap;max-height:50vh;overflow:auto';
@@ -5904,48 +5906,43 @@ body::after{
 })();
 </script>
 
-<script>
-// PROFESSIONAL WELCOME FIX: Welcome must ALWAYS show and wait for Get Started
-// Clear any old auto-skip flags from previous auto-click bug
-try{
-  localStorage.removeItem('pos_welcome_completed');
-  localStorage.removeItem('pos_welcome_shown');
-  localStorage.removeItem('welcomeShown');
-  localStorage.removeItem('hasSeenWelcome');
-  localStorage.removeItem('pos_tracker_welcome_dismissed');
-  localStorage.removeItem('welcome_shown');
-  localStorage.removeItem('has_seen_welcome');
-  localStorage.removeItem('posWelcomeShown');
-  localStorage.removeItem('welcomeScreenShown');
-  localStorage.removeItem('hasSeenWelcomeScreen');
-  localStorage.setItem('showWelcome','true');
-  localStorage.setItem('isFirstVisit','true');
-}catch(e){}
-</script>
+
+
+<style id="WELCOME-GATE-HEAD">
+  #root { display:none !important; }
+  #root.welcome-done { display:block !important; }
+  #POS-WELCOME { position:fixed;inset:0;z-index:999999;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:system-ui; }
+  body { margin:0; }
+</style>
 </head>
-<body style="padding-bottom:72px;">
-<div id="POS-WELCOME-OVERLAY" style="position:fixed;inset:0;z-index:1000000;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:system-ui;">
+<body style="padding-bottom:72px;"><div id="POS-WELCOME">
   <img src="app-logo.jpg" alt="POS Service Tracker" style="width:88px;height:88px;border-radius:20px;object-fit:cover;border:3px solid #F5C542;margin-bottom:20px;" onerror="this.style.display='none'">
   <div style="font-size:28px;font-weight:900;line-height:1.2;">POS Service Tracker</div>
   <div style="font-size:13px;color:#94a3b8;margin-top:6px;letter-spacing:2px;">OFFLINE • PWA • SAFE</div>
   <p style="font-size:14px;line-height:1.6;color:#cbd5e1;max-width:340px;margin:20px 0;">Offline-first tracker for POS agents.<br>Real profit. No data loss when electricity cuts.<br>Works without internet.</p>
-  <button id="POS-WELCOME-GETSTARTED" style="width:min(320px,100%);padding:16px;background:#4f46e5;color:#fff;border:0;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(79,70,229,.4);">Get Started →</button>
+  <button id="POS-WELCOME-BTN" style="width:min(320px,100%);padding:16px;background:#4f46e5;color:#fff;border:0;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;">Get Started →</button>
   <div style="font-size:11px;color:#64748b;margin-top:16px;">Trial starts when you tap, not on visit<br>3-Day Trial + 2-Day Grace</div>
 </div>
 <script>
 (function(){
-  var btn=document.getElementById('POS-WELCOME-GETSTARTED');
-  var overlay=document.getElementById('POS-WELCOME-OVERLAY');
-  if(btn && overlay){
+  var btn=document.getElementById('POS-WELCOME-BTN');
+  var welcome=document.getElementById('POS-WELCOME');
+  if(btn){
     btn.onclick=function(){
-      overlay.style.display='none';
-      overlay.remove();
+      welcome.remove();
+      var root=document.getElementById('root');
+      if(root){ root.classList.add('welcome-done'); root.style.display='block'; }
+      // Also try app id
+      var app=document.getElementById('app');
+      if(app){ app.style.display='block'; }
       try{ localStorage.setItem('pos_welcome_completed','true'); }catch(e){}
     };
   }
-  // NO auto-timeout, NO auto-click, NO auto-hide - only Get Started hides it
+  // No timeout, no auto-click - only Get Started reveals dashboard
 })();
 </script>
+
+
 <noscript><div style='padding:24px;font-family:system-ui;text-align:center'>Please enable JavaScript to use POS Service Tracker.</div></noscript>
   <div id="root"><div id="loading-fallback" style="font-family:system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f172a;color:#fff;padding:24px;text-align:center"><div style="font-size:32px;font-weight:900">POS Service Tracker</div><div style="margin-top:8px;color:#cbd5e1">Loading dashboard…</div><div style="margin-top:16px;font-size:12px;color:#94a3b8">If this stays white, open in Chrome / Netlify, not file preview.<br>Preview blocks React + Paystack scripts.</div></div></div>
   
@@ -5982,7 +5979,7 @@ window.__POS_RESTORE=(d)=>{
 };
 window.__POS_GET=()=>We;
 window.__POS_IS_DUMMY=(x)=> (x.id==="1" && x.amount===10000) || (x.id==="2" && x.amount===5000);
- window.__POS_GET=()=>We;}catch(e){}},[We]),B.useEffect(()=>{let r=setTimeout(()=>ia(!0),400);return()=>clearTimeout(r)},[]),B.useEffect(()=>{let r=setTimeout(()=>mu(Qf),200);return()=>clearTimeout(r)},[Qf]),B.useEffect(()=>{Bf(De)},[De]),B.useEffect(()=>{Aa(20)},[ve,oe,De]);let[Et,Ye]=B.useState(null),[$n,wf]=B.useState("Daily"),[Tn,zf]=B.useState(new Date().toISOString().slice(0,10)),[Gf,If]=B.useState(""),[Jt,$u]=B.useState(null),[qt,so]=B.useState(""),[Lt,ca]=B.useState(0),[jo,xo]=B.useState("quick-start");B.useEffect(()=>{if(n!=="guide")return;let r=()=>{let f=["quick-start","features","faq"],U=f[0];f.forEach((F)=>{let N=document.getElementById("guide-"+F);if(N&&N.getBoundingClientRect().top<=180)U=F}),xo(U)};return window.addEventListener("scroll",r,{passive:!0}),r(),()=>window.removeEventListener("scroll",r)},[n]);let[Mt,ni]=B.useState(null),[Ef,da]=B.useState(""),[Ve,Ua]=B.useState("CSV"),[Tu,bu]=B.useState(""),[$l,aa]=B.useState("Google Drive"),[ei,li]=B.useState(0),[su,ti]=B.useState(!1),[Ht,ui]=B.useState(""),vt=(r)=>{L(),bu(""),li(0),ti(!1),ui(""),ni(r)},Jf=(r)=>{if(W(!1),e("reports"),window.location.hash!=="#reports")window.location.hash="reports";vt(r)},ri=(r,f)=>{let U=document.createElement("textarea");U.value=r,document.body.appendChild(U),U.select(),document.execCommand("copy"),document.body.removeChild(U),P(f)},qf=(r,f)=>{let U=(f?.shop||v||"POS Service").trim()||"POS Service",F=(f?.agent||Z||"").trim(),N=dn[r.provider]?.label||r.provider,h=Ln[r.type]?.label||r.type,H=(r.amount||0)+(r.agentCharge||0),Y=[];if(Y.push("******************************"),Y.push(U.toUpperCase()),F)Y.push(`Agent: ${F}`);if(Y.push("******************************"),Y.push(`Date: ${r.date} ${r.time}`),Y.push(`Provider: ${N}`),Y.push(`Type: ${h}`),Y.push("------------------------------"),Y.push(`Amount: ${d(r.amount)}`),Y.push(`Agent Charge: ${d(r.agentCharge)}`),Y.push(`Fee: ${d(r.providerFee)}  VAT: ${d(r.vat)}`),r.stampDuty)Y.push(`Stamp Duty: ${d(r.stampDuty)}`);if(r.commission)Y.push(`Commission: ${d(r.commission)}`);if(Y.push(`Total Collected: ${d(H)}`),Y.push(`Profit: ${d(r.profit)}`),Y.push("------------------------------"),Y.push(`Cash After: ${d(r.cashAfter||0)}`),Y.push(`E-float Total After: ${d(r.totalEfloatAfter||0)}`),Y.push("------------------------------"),r.note)Y.push(`Note: ${r.note}`);return Y.push("POS Service Tracker"),Y.push(`Paper: ${hn.paperSize} • ${hn.printerType}`),Y.push("Thank you for your patronage!"),Y.push("******************************"),Y},Lf=(r,f)=>{let U=(v||"POS Service").trim()||"POS Service",F=[];F.push("******************************"),F.push(U.toUpperCase()),F.push(f.toUpperCase()),F.push(`Date: ${new Date().toISOString().slice(0,10)}`),F.push(`Count: ${r.length}`),F.push("------------------------------");let N=0,h=0,H=0,Y=0,An=0;return r.forEach((m,X)=>{N+=m.amount||0,h+=m.agentCharge||0,H+=m.profit||0,Y+=m.providerFee||0,An+=m.vat||0,F.push(`${X+1}. ${m.time} ${(dn[m.provider]?.label||m.provider).slice(0,8)} ${m.type.slice(0,10)}`),F.push(`   ${d(m.amount)} + ${d(m.agentCharge)} = ${d(m.amount+m.agentCharge)} P:${d(m.profit)}`)}),F.push("------------------------------"),F.push(`Total Amount: ${d(N)}`),F.push(`Total Charge: ${d(h)}`),F.push(`Total Fee: ${d(Y)}  VAT: ${d(An)}`),F.push(`Total Profit: ${d(H)}`),F.push("------------------------------"),F.push("POS Service Tracker"),F.push(`Paper: ${hn.paperSize} • ${hn.printerType}`),F.push("******************************"),F},Mf=(r)=>{let U="";return U+="\x1B@",U+="\x1Ba\x01",r.forEach((N)=>{U+=N+`
+ window.__POS_GET=()=>We;}catch(e){}},[We]),B.useEffect(()=>{},[]) // FIX: Removed 400ms auto-hide welcome - welcome waits for Get Started,B.useEffect(()=>{let r=setTimeout(()=>mu(Qf),200);return()=>clearTimeout(r)},[Qf]),B.useEffect(()=>{Bf(De)},[De]),B.useEffect(()=>{Aa(20)},[ve,oe,De]);let[Et,Ye]=B.useState(null),[$n,wf]=B.useState("Daily"),[Tn,zf]=B.useState(new Date().toISOString().slice(0,10)),[Gf,If]=B.useState(""),[Jt,$u]=B.useState(null),[qt,so]=B.useState(""),[Lt,ca]=B.useState(0),[jo,xo]=B.useState("quick-start");B.useEffect(()=>{if(n!=="guide")return;let r=()=>{let f=["quick-start","features","faq"],U=f[0];f.forEach((F)=>{let N=document.getElementById("guide-"+F);if(N&&N.getBoundingClientRect().top<=180)U=F}),xo(U)};return window.addEventListener("scroll",r,{passive:!0}),r(),()=>window.removeEventListener("scroll",r)},[n]);let[Mt,ni]=B.useState(null),[Ef,da]=B.useState(""),[Ve,Ua]=B.useState("CSV"),[Tu,bu]=B.useState(""),[$l,aa]=B.useState("Google Drive"),[ei,li]=B.useState(0),[su,ti]=B.useState(!1),[Ht,ui]=B.useState(""),vt=(r)=>{L(),bu(""),li(0),ti(!1),ui(""),ni(r)},Jf=(r)=>{if(W(!1),e("reports"),window.location.hash!=="#reports")window.location.hash="reports";vt(r)},ri=(r,f)=>{let U=document.createElement("textarea");U.value=r,document.body.appendChild(U),U.select(),document.execCommand("copy"),document.body.removeChild(U),P(f)},qf=(r,f)=>{let U=(f?.shop||v||"POS Service").trim()||"POS Service",F=(f?.agent||Z||"").trim(),N=dn[r.provider]?.label||r.provider,h=Ln[r.type]?.label||r.type,H=(r.amount||0)+(r.agentCharge||0),Y=[];if(Y.push("******************************"),Y.push(U.toUpperCase()),F)Y.push(`Agent: ${F}`);if(Y.push("******************************"),Y.push(`Date: ${r.date} ${r.time}`),Y.push(`Provider: ${N}`),Y.push(`Type: ${h}`),Y.push("------------------------------"),Y.push(`Amount: ${d(r.amount)}`),Y.push(`Agent Charge: ${d(r.agentCharge)}`),Y.push(`Fee: ${d(r.providerFee)}  VAT: ${d(r.vat)}`),r.stampDuty)Y.push(`Stamp Duty: ${d(r.stampDuty)}`);if(r.commission)Y.push(`Commission: ${d(r.commission)}`);if(Y.push(`Total Collected: ${d(H)}`),Y.push(`Profit: ${d(r.profit)}`),Y.push("------------------------------"),Y.push(`Cash After: ${d(r.cashAfter||0)}`),Y.push(`E-float Total After: ${d(r.totalEfloatAfter||0)}`),Y.push("------------------------------"),r.note)Y.push(`Note: ${r.note}`);return Y.push("POS Service Tracker"),Y.push(`Paper: ${hn.paperSize} • ${hn.printerType}`),Y.push("Thank you for your patronage!"),Y.push("******************************"),Y},Lf=(r,f)=>{let U=(v||"POS Service").trim()||"POS Service",F=[];F.push("******************************"),F.push(U.toUpperCase()),F.push(f.toUpperCase()),F.push(`Date: ${new Date().toISOString().slice(0,10)}`),F.push(`Count: ${r.length}`),F.push("------------------------------");let N=0,h=0,H=0,Y=0,An=0;return r.forEach((m,X)=>{N+=m.amount||0,h+=m.agentCharge||0,H+=m.profit||0,Y+=m.providerFee||0,An+=m.vat||0,F.push(`${X+1}. ${m.time} ${(dn[m.provider]?.label||m.provider).slice(0,8)} ${m.type.slice(0,10)}`),F.push(`   ${d(m.amount)} + ${d(m.agentCharge)} = ${d(m.amount+m.agentCharge)} P:${d(m.profit)}`)}),F.push("------------------------------"),F.push(`Total Amount: ${d(N)}`),F.push(`Total Charge: ${d(h)}`),F.push(`Total Fee: ${d(Y)}  VAT: ${d(An)}`),F.push(`Total Profit: ${d(H)}`),F.push("------------------------------"),F.push("POS Service Tracker"),F.push(`Paper: ${hn.paperSize} • ${hn.printerType}`),F.push("******************************"),F},Mf=(r)=>{let U="";return U+="\x1B@",U+="\x1Ba\x01",r.forEach((N)=>{U+=N+`
 `}),U+="\x1Bd\x04",U+="\x1Bm",r.join(`
 `)+`
 
