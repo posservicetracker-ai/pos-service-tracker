@@ -5903,8 +5903,50 @@ body::after{
   window.__BLOCK_FAKE_TX = true;
 })();
 </script>
+
+<script>
+// PROFESSIONAL WELCOME FIX: Welcome must ALWAYS show and wait for Get Started
+// Clear any old auto-skip flags from previous auto-click bug
+try{
+  localStorage.removeItem('pos_welcome_completed');
+  localStorage.removeItem('pos_welcome_shown');
+  localStorage.removeItem('welcomeShown');
+  localStorage.removeItem('hasSeenWelcome');
+  localStorage.removeItem('pos_tracker_welcome_dismissed');
+  localStorage.removeItem('welcome_shown');
+  localStorage.removeItem('has_seen_welcome');
+  localStorage.removeItem('posWelcomeShown');
+  localStorage.removeItem('welcomeScreenShown');
+  localStorage.removeItem('hasSeenWelcomeScreen');
+  localStorage.setItem('showWelcome','true');
+  localStorage.setItem('isFirstVisit','true');
+}catch(e){}
+</script>
 </head>
-<body style="padding-bottom:72px;"><noscript><div style='padding:24px;font-family:system-ui;text-align:center'>Please enable JavaScript to use POS Service Tracker.</div></noscript>
+<body style="padding-bottom:72px;">
+<div id="POS-WELCOME-OVERLAY" style="position:fixed;inset:0;z-index:1000000;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:system-ui;">
+  <img src="app-logo.jpg" alt="POS Service Tracker" style="width:88px;height:88px;border-radius:20px;object-fit:cover;border:3px solid #F5C542;margin-bottom:20px;" onerror="this.style.display='none'">
+  <div style="font-size:28px;font-weight:900;line-height:1.2;">POS Service Tracker</div>
+  <div style="font-size:13px;color:#94a3b8;margin-top:6px;letter-spacing:2px;">OFFLINE • PWA • SAFE</div>
+  <p style="font-size:14px;line-height:1.6;color:#cbd5e1;max-width:340px;margin:20px 0;">Offline-first tracker for POS agents.<br>Real profit. No data loss when electricity cuts.<br>Works without internet.</p>
+  <button id="POS-WELCOME-GETSTARTED" style="width:min(320px,100%);padding:16px;background:#4f46e5;color:#fff;border:0;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(79,70,229,.4);">Get Started →</button>
+  <div style="font-size:11px;color:#64748b;margin-top:16px;">Trial starts when you tap, not on visit<br>3-Day Trial + 2-Day Grace</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('POS-WELCOME-GETSTARTED');
+  var overlay=document.getElementById('POS-WELCOME-OVERLAY');
+  if(btn && overlay){
+    btn.onclick=function(){
+      overlay.style.display='none';
+      overlay.remove();
+      try{ localStorage.setItem('pos_welcome_completed','true'); }catch(e){}
+    };
+  }
+  // NO auto-timeout, NO auto-click, NO auto-hide - only Get Started hides it
+})();
+</script>
+<noscript><div style='padding:24px;font-family:system-ui;text-align:center'>Please enable JavaScript to use POS Service Tracker.</div></noscript>
   <div id="root"><div id="loading-fallback" style="font-family:system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f172a;color:#fff;padding:24px;text-align:center"><div style="font-size:32px;font-weight:900">POS Service Tracker</div><div style="margin-top:8px;color:#cbd5e1">Loading dashboard…</div><div style="margin-top:16px;font-size:12px;color:#94a3b8">If this stays white, open in Chrome / Netlify, not file preview.<br>Preview blocks React + Paystack scripts.</div></div></div>
   
   <script type="module">var pp=Object.create;var{getPrototypeOf:Kp,defineProperty:Ei,getOwnPropertyNames:Fp}=Object;var gp=Object.prototype.hasOwnProperty;var Gl=(n,e,l)=>{l=n!=null?pp(Kp(n)):{};let u=e||!n||!n.__esModule?Ei(l,"default",{value:n,enumerable:!0}):l;for(let o of Fp(n))if(!gp.call(u,o))Ei(u,o,{get:()=>n[o],enumerable:!0});return u};var Ur=(n,e)=>()=>(e||n((e={exports:{}}).exports,e),e.exports);var yp=(n,e)=>{for(var l in e)Ei(n,l,{get:e[l],enumerable:!0,configurable:!0,set:(u)=>e[l]=()=>u})};var Sp=(n,e)=>()=>(n&&(e=n(n=0)),e);var Pt=Ur((Lp)=>{var _t=Symbol.for("react.element"),hp=Symbol.for("react.portal"),kp=Symbol.for("react.fragment"),Rp=Symbol.for("react.strict_mode"),Qp=Symbol.for("react.profiler"),Bp=Symbol.for("react.provider"),Np=Symbol.for("react.context"),Cp=Symbol.for("react.forward_ref"),Wp=Symbol.for("react.suspense"),wp=Symbol.for("react.memo"),zp=Symbol.for("react.lazy"),Ac=Symbol.iterator;function Gp(n){if(n===null||typeof n!=="object")return null;return n=Ac&&n[Ac]||n["@@iterator"],typeof n==="function"?n:null}var dc={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},Uc=Object.assign,ac={};function sl(n,e,l){this.props=n,this.context=e,this.refs=ac,this.updater=l||dc}sl.prototype.isReactComponent={};sl.prototype.setState=function(n,e){if(typeof n!=="object"&&typeof n!=="function"&&n!=null)throw Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");this.updater.enqueueSetState(this,n,e,"setState")};sl.prototype.forceUpdate=function(n){this.updater.enqueueForceUpdate(this,n,"forceUpdate")};function pc(){}pc.prototype=sl.prototype;function qi(n,e,l){this.props=n,this.context=e,this.refs=ac,this.updater=l||dc}var Li=qi.prototype=new pc;Li.constructor=qi;Uc(Li,sl.prototype);Li.isPureReactComponent=!0;var fc=Array.isArray,Kc=Object.prototype.hasOwnProperty,Mi={current:null},Fc={key:!0,ref:!0,__self:!0,__source:!0};function gc(n,e,l){var u,o={},A=null,c=null;if(e!=null)for(u in e.ref!==void 0&&(c=e.ref),e.key!==void 0&&(A=""+e.key),e)Kc.call(e,u)&&!Fc.hasOwnProperty(u)&&(o[u]=e[u]);var a=arguments.length-2;if(a===1)o.children=l;else if(1<a){for(var K=Array(a),S=0;S<a;S++)K[S]=arguments[S+2];o.children=K}if(n&&n.defaultProps)for(u in a=n.defaultProps,a)o[u]===void 0&&(o[u]=a[u]);return{$$typeof:_t,type:n,key:A,ref:c,props:o,_owner:Mi.current}}function Ip(n,e){return{$$typeof:_t,type:n.type,key:e,ref:n.ref,props:n.props,_owner:n._owner}}function Hi(n){return typeof n==="object"&&n!==null&&n.$$typeof===_t}function Ep(n){var e={"=":"=0",":":"=2"};return"$"+n.replace(/[=:]/g,function(l){return e[l]})}var cc=/\/+/g;function Ji(n,e){return typeof n==="object"&&n!==null&&n.key!=null?Ep(""+n.key):e.toString(36)}function pr(n,e,l,u,o){var A=typeof n;if(A==="undefined"||A==="boolean")n=null;var c=!1;if(n===null)c=!0;else switch(A){case"string":case"number":c=!0;break;case"object":switch(n.$$typeof){case _t:case hp:c=!0}}if(c)return c=n,o=o(c),n=u===""?"."+Ji(c,0):u,fc(o)?(l="",n!=null&&(l=n.replace(cc,"$&/")+"/"),pr(o,e,l,"",function(S){return S})):o!=null&&(Hi(o)&&(o=Ip(o,l+(!o.key||c&&c.key===o.key?"":(""+o.key).replace(cc,"$&/")+"/")+n)),e.push(o)),1;if(c=0,u=u===""?".":u+":",fc(n))for(var a=0;a<n.length;a++){A=n[a];var K=u+Ji(A,a);c+=pr(A,e,l,K,o)}else if(K=Gp(n),typeof K==="function")for(n=K.call(n),a=0;!(A=n.next()).done;)A=A.value,K=u+Ji(A,a++),c+=pr(A,e,l,K,o);else if(A==="object")throw e=String(n),Error("Objects are not valid as a React child (found: "+(e==="[object Object]"?"object with keys {"+Object.keys(n).join(", ")+"}":e)+"). If you meant to render a collection of children, use an array instead.");return c}function ar(n,e,l){if(n==null)return n;var u=[],o=0;return pr(n,u,"","",function(A){return e.call(l,A,o++)}),u}function Jp(n){if(n._status===-1){var e=n._result;e=e(),e.then(function(l){if(n._status===0||n._status===-1)n._status=1,n._result=l},function(l){if(n._status===0||n._status===-1)n._status=2,n._result=l}),n._status===-1&&(n._status=0,n._result=e)}if(n._status===1)return n._result.default;throw n._result}var Xn={current:null},Kr={transition:null},qp={ReactCurrentDispatcher:Xn,ReactCurrentBatchConfig:Kr,ReactCurrentOwner:Mi};function yc(){throw Error("act(...) is not supported in production builds of React.")}Lp.Children={map:ar,forEach:function(n,e,l){ar(n,function(){e.apply(this,arguments)},l)},count:function(n){var e=0;return ar(n,function(){e++}),e},toArray:function(n){return ar(n,function(e){return e})||[]},only:function(n){if(!Hi(n))throw Error("React.Children.only expected to receive a single React element child.");return n}};Lp.Component=sl;Lp.Fragment=kp;Lp.Profiler=Qp;Lp.PureComponent=qi;Lp.StrictMode=Rp;Lp.Suspense=Wp;Lp.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=qp;Lp.act=yc;Lp.cloneElement=function(n,e,l){if(n===null||n===void 0)throw Error("React.cloneElement(...): The argument must be a React element, but you passed "+n+".");var u=Uc({},n.props),o=n.key,A=n.ref,c=n._owner;if(e!=null){if(e.ref!==void 0&&(A=e.ref,c=Mi.current),e.key!==void 0&&(o=""+e.key),n.type&&n.type.defaultProps)var a=n.type.defaultProps;for(K in e)Kc.call(e,K)&&!Fc.hasOwnProperty(K)&&(u[K]=e[K]===void 0&&a!==void 0?a[K]:e[K])}var K=arguments.length-2;if(K===1)u.children=l;else if(1<K){a=Array(K);for(var S=0;S<K;S++)a[S]=arguments[S+2];u.children=a}return{$$typeof:_t,type:n.type,key:o,ref:A,props:u,_owner:c}};Lp.createContext=function(n){return n={$$typeof:Np,_currentValue:n,_currentValue2:n,_threadCount:0,Provider:null,Consumer:null,_defaultValue:null,_globalName:null},n.Provider={$$typeof:Bp,_context:n},n.Consumer=n};Lp.createElement=gc;Lp.createFactory=function(n){var e=gc.bind(null,n);return e.type=n,e};Lp.createRef=function(){return{current:null}};Lp.forwardRef=function(n){return{$$typeof:Cp,render:n}};Lp.isValidElement=Hi;Lp.lazy=function(n){return{$$typeof:zp,_payload:{_status:-1,_result:n},_init:Jp}};Lp.memo=function(n,e){return{$$typeof:wp,type:n,compare:e===void 0?null:e}};Lp.startTransition=function(n){var e=Kr.transition;Kr.transition={};try{n()}finally{Kr.transition=e}};Lp.unstable_act=yc;Lp.useCallback=function(n,e){return Xn.current.useCallback(n,e)};Lp.useContext=function(n){return Xn.current.useContext(n)};Lp.useDebugValue=function(){};Lp.useDeferredValue=function(n){return Xn.current.useDeferredValue(n)};Lp.useEffect=function(n,e){return Xn.current.useEffect(n,e)};Lp.useId=function(){return Xn.current.useId()};Lp.useImperativeHandle=function(n,e,l){return Xn.current.useImperativeHandle(n,e,l)};Lp.useInsertionEffect=function(n,e){return Xn.current.useInsertionEffect(n,e)};Lp.useLayoutEffect=function(n,e){return Xn.current.useLayoutEffect(n,e)};Lp.useMemo=function(n,e){return Xn.current.useMemo(n,e)};Lp.useReducer=function(n,e,l){return Xn.current.useReducer(n,e,l)};Lp.useRef=function(n){return Xn.current.useRef(n)};Lp.useState=function(n){return Xn.current.useState(n)};Lp.useSyncExternalStore=function(n,e,l){return Xn.current.useSyncExternalStore(n,e,l)};Lp.useTransition=function(){return Xn.current.useTransition()};Lp.version="18.3.1"});var Nc=Ur((SK)=>{function Di(n,e){var l=n.length;n.push(e);n:for(;0<l;){var u=l-1>>>1,o=n[u];if(0<Fr(o,e))n[u]=e,n[l]=o,l=u;else break n}}function Se(n){return n.length===0?null:n[0]}function hr(n){if(n.length===0)return null;var e=n[0],l=n.pop();if(l!==e){n[0]=l;n:for(var u=0,o=n.length,A=o>>>1;u<A;){var c=2*(u+1)-1,a=n[c],K=c+1,S=n[K];if(0>Fr(a,l))K<o&&0>Fr(S,a)?(n[u]=S,n[K]=l,u=K):(n[u]=a,n[c]=l,u=c);else if(K<o&&0>Fr(S,l))n[u]=S,n[K]=l,u=K;else break n}}return e}function Fr(n,e){var l=n.sortIndex-e.sortIndex;return l!==0?l:n.id-e.id}if(typeof performance==="object"&&typeof performance.now==="function")Yi=performance,SK.unstable_now=function(){return Yi.now()};else gr=Date,Vi=gr.now(),SK.unstable_now=function(){return gr.now()-Vi};var Yi,gr,Vi,Ie=[],ul=[],yK=1,Ae=null,Hn=3,kr=!1,Il=!1,$t=!1,hc=typeof setTimeout==="function"?setTimeout:null,kc=typeof clearTimeout==="function"?clearTimeout:null,Sc=typeof setImmediate<"u"?setImmediate:null;typeof navigator<"u"&&navigator.scheduling!==void 0&&navigator.scheduling.isInputPending!==void 0&&navigator.scheduling.isInputPending.bind(navigator.scheduling);function Xi(n){for(var e=Se(ul);e!==null;){if(e.callback===null)hr(ul);else if(e.startTime<=n)hr(ul),e.sortIndex=e.expirationTime,Di(Ie,e);else break;e=Se(ul)}}function Zi(n){if($t=!1,Xi(n),!Il)if(Se(Ie)!==null)Il=!0,Pi(_i);else{var e=Se(ul);e!==null&&mi(Zi,e.startTime-n)}}function _i(n,e){Il=!1,$t&&($t=!1,kc(Tt),Tt=-1),kr=!0;var l=Hn;try{Xi(e);for(Ae=Se(Ie);Ae!==null&&(!(Ae.expirationTime>e)||n&&!Bc());){var u=Ae.callback;if(typeof u==="function"){Ae.callback=null,Hn=Ae.priorityLevel;var o=u(Ae.expirationTime<=e);e=SK.unstable_now(),typeof o==="function"?Ae.callback=o:Ae===Se(Ie)&&hr(Ie),Xi(e)}else hr(Ie);Ae=Se(Ie)}if(Ae!==null)var A=!0;else{var c=Se(ul);c!==null&&mi(Zi,c.startTime-e),A=!1}return A}finally{Ae=null,Hn=l,kr=!1}}var Rr=!1,yr=null,Tt=-1,Rc=5,Qc=-1;function Bc(){return SK.unstable_now()-Qc<Rc?!1:!0}function vi(){if(yr!==null){var n=SK.unstable_now();Qc=n;var e=!0;try{e=yr(!0,n)}finally{e?mt():(Rr=!1,yr=null)}}else Rr=!1}var mt;if(typeof Sc==="function")mt=function(){Sc(vi)};else if(typeof MessageChannel<"u")Sr=new MessageChannel,Oi=Sr.port2,Sr.port1.onmessage=vi,mt=function(){Oi.postMessage(null)};else mt=function(){hc(vi,0)};var Sr,Oi;function Pi(n){yr=n,Rr||(Rr=!0,mt())}function mi(n,e){Tt=hc(function(){n(SK.unstable_now())},e)}SK.unstable_IdlePriority=5;SK.unstable_ImmediatePriority=1;SK.unstable_LowPriority=4;SK.unstable_NormalPriority=3;SK.unstable_Profiling=null;SK.unstable_UserBlockingPriority=2;SK.unstable_cancelCallback=function(n){n.callback=null};SK.unstable_continueExecution=function(){Il||kr||(Il=!0,Pi(_i))};SK.unstable_forceFrameRate=function(n){0>n||125<n?console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported"):Rc=0<n?Math.floor(1000/n):5};SK.unstable_getCurrentPriorityLevel=function(){return Hn};SK.unstable_getFirstCallbackNode=function(){return Se(Ie)};SK.unstable_next=function(n){switch(Hn){case 1:case 2:case 3:var e=3;break;default:e=Hn}var l=Hn;Hn=e;try{return n()}finally{Hn=l}};SK.unstable_pauseExecution=function(){};SK.unstable_requestPaint=function(){};SK.unstable_runWithPriority=function(n,e){switch(n){case 1:case 2:case 3:case 4:case 5:break;default:n=3}var l=Hn;Hn=n;try{return e()}finally{Hn=l}};SK.unstable_scheduleCallback=function(n,e,l){var u=SK.unstable_now();switch(typeof l==="object"&&l!==null?(l=l.delay,l=typeof l==="number"&&0<l?u+l:u):l=u,n){case 1:var o=-1;break;case 2:o=250;break;case 5:o=1073741823;break;case 4:o=1e4;break;default:o=5000}return o=l+o,n={id:yK++,callback:e,priorityLevel:n,startTime:l,expirationTime:o,sortIndex:-1},l>u?(n.sortIndex=l,Di(ul,n),Se(Ie)===null&&n===Se(ul)&&($t?(kc(Tt),Tt=-1):$t=!0,mi(Zi,l-u))):(n.sortIndex=o,Di(Ie,n),Il||kr||(Il=!0,Pi(_i))),n};SK.unstable_shouldYield=Bc;SK.unstable_wrapCallback=function(n){var e=Hn;return function(){var l=Hn;Hn=e;try{return n.apply(this,arguments)}finally{Hn=l}}}});var x0={};yp(x0,{version:()=>DU,unstable_renderSubtreeIntoContainer:()=>vU,unstable_batchedUpdates:()=>HU,unmountComponentAtNode:()=>MU,render:()=>LU,hydrateRoot:()=>qU,hydrate:()=>JU,flushSync:()=>EU,findDOMNode:()=>IU,createRoot:()=>GU,createPortal:()=>zU,__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED:()=>wU});function I(n){for(var e="https://reactjs.org/docs/error-decoder.html?invariant="+n,l=1;l<arguments.length;l++)e+="&args[]="+encodeURIComponent(arguments[l]);return"Minified React error #"+n+"; visit "+e+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}function _l(n,e){St(n,e),St(n+"Capture",e)}function St(n,e){hu[n]=e;for(n=0;n<e.length;n++)Id.add(e[n])}function DK(n){if(KA.call(Wc,n))return!0;if(KA.call(Cc,n))return!1;if(vK.test(n))return Wc[n]=!0;return Cc[n]=!0,!1}function YK(n,e,l,u){if(l!==null&&l.type===0)return!1;switch(typeof e){case"function":case"symbol":return!0;case"boolean":if(u)return!1;if(l!==null)return!l.acceptsBooleans;return n=n.toLowerCase().slice(0,5),n!=="data-"&&n!=="aria-";default:return!1}}function VK(n,e,l,u){if(e===null||typeof e>"u"||YK(n,e,l,u))return!0;if(u)return!1;if(l!==null)switch(l.type){case 3:return!e;case 4:return e===!1;case 5:return isNaN(e);case 6:return isNaN(e)||1>e}return!1}function _n(n,e,l,u,o,A,c){this.acceptsBooleans=e===2||e===3||e===4,this.attributeName=u,this.attributeNamespace=o,this.mustUseProperty=l,this.propertyName=n,this.type=e,this.sanitizeURL=A,this.removeEmptyString=c}function c0(n){return n[1].toUpperCase()}function d0(n,e,l,u){var o=Jn.hasOwnProperty(e)?Jn[e]:null;if(o!==null?o.type!==0:u||!(2<e.length)||e[0]!=="o"&&e[0]!=="O"||e[1]!=="n"&&e[1]!=="N")VK(e,l,o,u)&&(l=null),u||o===null?DK(e)&&(l===null?n.removeAttribute(e):n.setAttribute(e,""+l)):o.mustUseProperty?n[o.propertyName]=l===null?o.type===3?!1:"":l:(e=o.attributeName,u=o.attributeNamespace,l===null?n.removeAttribute(e):(o=o.type,l=o===3||o===4&&l===!0?"":""+l,u?n.setAttributeNS(u,e,l):n.setAttribute(e,l)))}function bt(n){if(n===null||typeof n!=="object")return null;return n=wc&&n[wc]||n["@@iterator"],typeof n==="function"?n:null}function tu(n){if($i===void 0)try{throw Error()}catch(l){var e=l.stack.trim().match(/\n( *(at )?)/);$i=e&&e[1]||""}return`
@@ -6312,51 +6354,5 @@ if('serviceWorker' in navigator){
 }
 </script>
 
-<script>
-// PERSISTENT WELCOME - Must stay until user taps Get Started (core feature)
-// This overlay is independent of React - React cannot auto-hide it
-(function(){
-  // If user already completed welcome in this install, don't show again
-  try{
-    if(localStorage.getItem('pos_welcome_completed')==='true'){
-      return;
-    }
-  }catch(e){}
-  function createWelcome(){
-    if(document.getElementById('POS-WELCOME-OVERLAY')) return;
-    var overlay=document.createElement('div');
-    overlay.id='POS-WELCOME-OVERLAY';
-    overlay.style.cssText='position:fixed;inset:0;z-index:1000000;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:system-ui;';
-    overlay.innerHTML=`
-      <img src="app-logo.jpg" alt="POS Service Tracker" style="width:88px;height:88px;border-radius:20px;object-fit:cover;border:3px solid #F5C542;margin-bottom:20px;" onerror="this.style.display='none'">
-      <div style="font-size:28px;font-weight:900;line-height:1.2;">POS Service Tracker</div>
-      <div style="font-size:13px;color:#94a3b8;margin-top:6px;letter-spacing:2px;">OFFLINE • PWA • SAFE</div>
-      <p style="font-size:14px;line-height:1.6;color:#cbd5e1;max-width:340px;margin:20px 0;">Offline-first tracker for POS agents.<br>Real profit. No data loss when electricity cuts.<br>Works without internet.</p>
-      <button id="POS-WELCOME-GETSTARTED" style="width:min(320px,100%);padding:16px;background:#4f46e5;color:#fff;border:0;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(79,70,229,.4);">Get Started →</button>
-      <div style="font-size:11px;color:#64748b;margin-top:16px;">Trial starts when you tap, not on visit<br>3-Day Trial + 2-Day Grace</div>
-    `;
-    document.body.appendChild(overlay);
-    document.getElementById('POS-WELCOME-GETSTARTED').onclick=function(){
-      try{ localStorage.setItem('pos_welcome_completed','true'); }catch(e){}
-      overlay.remove();
-      // Also tell React welcome is done
-      try{ localStorage.setItem('pos_welcome_shown','true'); }catch(e){}
-    };
-  }
-  // Show after DOM ready, and re-show if React removes it before Get Started tapped
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded', createWelcome);
-  } else {
-    createWelcome();
-  }
-  // Guard: if React removes overlay before Get Started, re-create it
-  setInterval(function(){
-    try{
-      if(localStorage.getItem('pos_welcome_completed')!=='true' && !document.getElementById('POS-WELCOME-OVERLAY')){
-        createWelcome();
-      }
-    }catch(e){}
-  }, 1000);
-})();
-</script>
+
 </body></html>
