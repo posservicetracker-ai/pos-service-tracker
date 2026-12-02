@@ -6172,10 +6172,11 @@ setTimeout(function(){
     if(!banner){
       banner = document.createElement('div');
       banner.id='MAIN-APP-TRIAL-BANNER';
-      banner.style.cssText='position:sticky;top:0;left:0;right:0;z-index:99999;width:100%;box-sizing:border-box;padding:12px 16px;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;';
+      banner.style.cssText='position:relative;top:auto;left:auto;right:auto;z-index:10;width:100%;box-sizing:border-box;padding:12px 16px;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;';
       // Insert at very top of body, before everything else
       if(document.body){
-        if(document.body.firstChild){
+        var hdr=document.querySelector('header');
+        if(hdr && hdr.parentNode){ hdr.parentNode.insertBefore(banner, hdr.nextSibling); } else if(document.body.firstChild){
           document.body.insertBefore(banner, document.body.firstChild);
         } else {
           document.body.appendChild(banner);
@@ -6229,6 +6230,85 @@ setTimeout(function(){
     var obs = new MutationObserver(function(){ renderTrialBanner(); });
     if(document.body) obs.observe(document.body, {childList:true, subtree:false});
   }
+})();
+</script>
+
+<script>
+// AUTO INSTALL OFFER ON TRIAL - Easier for POS agents, no Chrome 3 dots needed
+(function(){
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    window.deferredPrompt = e;
+    console.log('Install prompt ready');
+  });
+  window.addEventListener('appinstalled', function(){
+    console.log('App installed');
+    var m=document.getElementById('install-offer-modal');
+    if(m) m.remove();
+  });
+
+  function showInstallOffer(nextUrl){
+    // Remove existing
+    var old=document.getElementById('install-offer-modal');
+    if(old) old.remove();
+    var modal=document.createElement('div');
+    modal.id='install-offer-modal';
+    modal.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,0.85);display:flex;align-items:center;justify-content:center;padding:20px;';
+    modal.innerHTML=`
+      <div style="background:#fff;border-radius:20px;padding:24px;max-width:380px;width:100%;text-align:center;font-family:system-ui;">
+        <div style="font-size:48px;">📲</div>
+        <h3 style="margin:12px 0 8px;font-size:18px;color:#0f172a;">Install POS Service Tracker?</h3>
+        <p style="font-size:13px;color:#475569;line-height:1.5;margin:0 0 16px;">Install for best experience — works offline, survives electricity cut, opens like real app from your home screen. No data loss.</p>
+        <button id="install-yes" style="width:100%;padding:14px;background:#0f172a;color:#fff;border:0;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:10px;">✅ Install App Now</button>
+        <button id="install-no" style="width:100%;padding:14px;background:#f1f5f9;color:#0f172a;border:0;border-radius:12px;font-weight:600;font-size:14px;cursor:pointer;">Continue in Browser</button>
+        <p style="font-size:11px;color:#94a3b8;margin-top:12px;">You can install later from browser menu. Trial countdown continues after install.</p>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    document.getElementById('install-yes').onclick = function(){
+      if(deferredPrompt){
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function(choice){
+          deferredPrompt=null;
+          window.deferredPrompt=null;
+          modal.remove();
+          if(nextUrl) setTimeout(function(){ window.location.href=nextUrl; }, 500);
+        });
+      } else {
+        // Fallback: show manual install instructions for POS agents
+        alert('To Install:\n\nOn Phone: Tap browser menu (3 dots) > Add to Home Screen / Install App\n\nOn Laptop: Click Install icon in address bar > Install\n\nOr continue in browser - your trial is already active.');
+        modal.remove();
+        if(nextUrl) window.location.href=nextUrl;
+      }
+    };
+    document.getElementById('install-no').onclick = function(){
+      modal.remove();
+      if(nextUrl) window.location.href=nextUrl;
+    };
+  }
+  // Expose for trial buttons
+  window.showInstallOffer = showInstallOffer;
+
+  // Hook trial buttons to show install offer FIRST, then go to app
+  document.addEventListener('click', function(e){
+    var trialBtn = e.target.closest && e.target.closest('[data-trial="true"]');
+    if(trialBtn){
+      e.preventDefault();
+      e.stopPropagation();
+      // Set trial keys first
+      try{
+        var now=Date.now();
+        localStorage.setItem('pos_trial_start', String(now));
+        localStorage.setItem('pst_trial_start', String(now));
+        localStorage.setItem('pos_trial_start_time', String(now));
+        localStorage.setItem('pos_trial_active','true');
+        localStorage.removeItem('pos_trial_expired');
+      }catch(err){}
+      showInstallOffer('./app.html');
+    }
+  }, true);
 })();
 </script>
 </body></html>
