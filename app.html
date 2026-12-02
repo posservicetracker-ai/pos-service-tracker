@@ -5,45 +5,34 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script>
 // Final: Direct to dashboard, no welcome, paid features with original icon
+// FIX: Do NOT auto-skip welcome - user must tap Get Started (core feature)
 try {
-  localStorage.setItem('pos_welcome_shown', 'true');
-  localStorage.setItem('welcomeShown', 'true');
-  localStorage.setItem('hasSeenWelcome', 'true');
-  localStorage.setItem('pos_tracker_welcome_dismissed', 'true');
-  localStorage.setItem('welcome_shown', 'true');
-  localStorage.setItem('has_seen_welcome', 'true');
-  localStorage.setItem('posWelcomeShown', 'true');
-  localStorage.setItem('welcomeScreenShown', 'true');
-  localStorage.setItem('hasSeenWelcomeScreen', 'true');
-  localStorage.setItem('showWelcome', 'false');
-  localStorage.setItem('isFirstVisit', 'false');
+  // Clear auto-skip flags so welcome shows until user taps Get Started
+  localStorage.removeItem('pos_welcome_shown');
+  localStorage.removeItem('welcomeShown');
+  localStorage.removeItem('hasSeenWelcome');
+  localStorage.removeItem('pos_tracker_welcome_dismissed');
+  localStorage.removeItem('welcome_shown');
+  localStorage.removeItem('has_seen_welcome');
+  localStorage.removeItem('posWelcomeShown');
+  localStorage.removeItem('welcomeScreenShown');
+  localStorage.removeItem('hasSeenWelcomeScreen');
+  localStorage.setItem('showWelcome', 'true');
+  localStorage.setItem('isFirstVisit', 'true');
   // Clear paid features seen so it shows
   localStorage.setItem('pos_paid_features_seen_final','true');
   localStorage.setItem('pos_paid_features_seen_v2','true');
   localStorage.setItem('pos_paid_features_seen','true');
 } catch(e) {}
 </script>
-<style id="final-no-welcome">
-#welcome-screen, [data-welcome], .welcome-screen { display: none !important; }
+<style id="welcome-shows">
+/* Welcome screen must show - do NOT hide it */
+#welcome-screen, [data-welcome], .welcome-screen { display: block !important; }
 </style>
-<script id="final-auto-click">
-(function() {
-  function clickGetStarted() {
-    var buttons = document.querySelectorAll('button');
-    for (var i = 0; i < buttons.length; i++) {
-      var btn = buttons[i];
-      if (btn.textContent && btn.textContent.includes('Get Started')) {
-        btn.click();
-        return true;
-      }
-    }
-    return false;
-  }
-  setTimeout(clickGetStarted, 50);
-  setTimeout(clickGetStarted, 200);
-  setTimeout(clickGetStarted, 500);
-  setTimeout(clickGetStarted, 1000);
-})();
+<!-- FIX: Auto-click Get Started REMOVED - Welcome must wait for user tap -->
+<script id="welcome-no-auto-click">
+  // Welcome screen stays until user taps Get Started - core feature
+  // No auto-click, no auto-advance
 </script>
 <script src="https://js.paystack.co/v1/inline.js" crossorigin="anonymous"></script></script>
 <script id="paystack-referral">
