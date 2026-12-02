@@ -6311,4 +6311,15 @@ setTimeout(function(){
   }, true);
 })();
 </script>
+
+<script>
+// SERVICE WORKER - Keep app installed, survive browser close
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./service-worker.js').then(function(reg){
+      console.log('SW registered');
+    }).catch(function(err){ console.log('SW fail', err); });
+  });
+}
+</script>
 </body></html>
