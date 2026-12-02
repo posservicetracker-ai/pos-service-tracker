@@ -6133,4 +6133,102 @@ Attachment: ${Ve} report attached locally.`,Za=`mailto:${Ef.trim()}?subject=${en
   }
 })();
 </script>
+
+<script>
+// Ensure install bar visible in app.html during trial
+setTimeout(function(){
+  var bar=document.getElementById('pwa-install-bar');
+  if(bar){ bar.style.display='flex'; bar.style.bottom='0'; }
+}, 2000);
+</script>
+
+<script>
+// ROBUST TRIAL BANNER FOR MAIN APP - Must show on Main App, not just website
+(function(){
+  function getTrialStart(){
+    return parseInt(localStorage.getItem('pos_trial_start') || localStorage.getItem('pst_trial_start') || localStorage.getItem('pos_trial_start_time') || '0');
+  }
+  function renderTrialBanner(){
+    var start = getTrialStart();
+    if(!start) return;
+    if(localStorage.getItem('pos_paid')==='true' || localStorage.getItem('pro_unlocked')==='true' || localStorage.getItem('pro_unlocked_direct')==='true') return;
+    var elapsed = (Date.now() - start) / (1000*60*60*24);
+    if(elapsed > 5) return;
+    var isGrace = elapsed > 3;
+    var daysLeft, hoursLeft, minsLeft, secsLeft;
+    if(!isGrace){
+      var remaining = 3 - elapsed;
+      daysLeft = Math.floor(remaining);
+      hoursLeft = Math.floor((remaining - daysLeft)*24);
+      minsLeft = Math.floor(((remaining - daysLeft)*24*60) % 60);
+      secsLeft = Math.floor(((remaining - daysLeft)*24*3600) % 60);
+    } else {
+      var graceRemaining = 5 - elapsed;
+      daysLeft = Math.ceil(graceRemaining);
+      hoursLeft = Math.floor((graceRemaining - Math.floor(graceRemaining))*24);
+      minsLeft = 0; secsLeft = 0;
+    }
+    var banner = document.getElementById('MAIN-APP-TRIAL-BANNER');
+    if(!banner){
+      banner = document.createElement('div');
+      banner.id='MAIN-APP-TRIAL-BANNER';
+      banner.style.cssText='position:sticky;top:0;left:0;right:0;z-index:99999;width:100%;box-sizing:border-box;padding:12px 16px;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;';
+      // Insert at very top of body, before everything else
+      if(document.body){
+        if(document.body.firstChild){
+          document.body.insertBefore(banner, document.body.firstChild);
+        } else {
+          document.body.appendChild(banner);
+        }
+      }
+    }
+    if(isGrace){
+      banner.style.background='#92400e';
+      banner.style.color='#fff';
+      banner.innerHTML='<span><span style="background:#fff;color:#92400e;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:900;margin-right:8px;">GRACE</span> Trial ended — '+daysLeft+' day grace left • Pay ₦2,500 to keep data</span><button id="trial-pay-main" style="background:#fff;color:#92400e;border:0;padding:8px 16px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer;">Pay Now ₦2,500</button>';
+    } else {
+      banner.style.background='#0f172a';
+      banner.style.color='#fff';
+      banner.innerHTML='<span><span style="background:#fbbf24;color:#000;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:900;margin-right:8px;">TRIAL</span> Trial active — '+daysLeft+'d '+String(hoursLeft).padStart(2,'0')+'h '+String(minsLeft).padStart(2,'0')+'m '+String(secsLeft).padStart(2,'0')+'s left</span><button id="trial-pay-main" style="background:#fbbf24;color:#000;border:0;padding:8px 16px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer;">Upgrade ₦2,500</button>';
+    }
+    var payBtn = document.getElementById('trial-pay-main');
+    if(payBtn){
+      payBtn.onclick = function(){
+        if(typeof PaystackPop !== 'undefined' && window.payWithPaystack){
+          window.payWithPaystack();
+        } else if(typeof PaystackPop !== 'undefined'){
+          var handler = PaystackPop.setup({
+            key: 'pk_live_3f897a50eab98084c4a3c52908f0c685c1e9ff7a',
+            email: 'buyer@posservicetracker.app',
+            amount: 250000,
+            currency: 'NGN',
+            ref: 'PST_' + Date.now() + '_' + Math.random().toString(36).slice(2,6).toUpperCase(),
+            callback: function(res){
+              localStorage.setItem('pos_paid','true');
+              localStorage.setItem('pos_paid_ref', res.reference);
+              alert('Success! ' + res.reference + ' unlocked PRO.');
+              location.reload();
+            },
+            onClose: function(){}
+          });
+          handler.openIframe();
+        } else {
+          window.location.href='./index.html#pricing';
+        }
+      };
+    }
+  }
+  // Run immediately, on DOM ready, and every second to keep counting and re-insert if React removes it
+  renderTrialBanner();
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded', renderTrialBanner);
+  }
+  setInterval(renderTrialBanner, 1000);
+  // Also watch for React removing banner
+  if(window.MutationObserver){
+    var obs = new MutationObserver(function(){ renderTrialBanner(); });
+    if(document.body) obs.observe(document.body, {childList:true, subtree:false});
+  }
+})();
+</script>
 </body></html>
