@@ -6311,4 +6311,52 @@ if('serviceWorker' in navigator){
   });
 }
 </script>
+
+<script>
+// PERSISTENT WELCOME - Must stay until user taps Get Started (core feature)
+// This overlay is independent of React - React cannot auto-hide it
+(function(){
+  // If user already completed welcome in this install, don't show again
+  try{
+    if(localStorage.getItem('pos_welcome_completed')==='true'){
+      return;
+    }
+  }catch(e){}
+  function createWelcome(){
+    if(document.getElementById('POS-WELCOME-OVERLAY')) return;
+    var overlay=document.createElement('div');
+    overlay.id='POS-WELCOME-OVERLAY';
+    overlay.style.cssText='position:fixed;inset:0;z-index:1000000;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:system-ui;';
+    overlay.innerHTML=`
+      <img src="app-logo.jpg" alt="POS Service Tracker" style="width:88px;height:88px;border-radius:20px;object-fit:cover;border:3px solid #F5C542;margin-bottom:20px;" onerror="this.style.display='none'">
+      <div style="font-size:28px;font-weight:900;line-height:1.2;">POS Service Tracker</div>
+      <div style="font-size:13px;color:#94a3b8;margin-top:6px;letter-spacing:2px;">OFFLINE • PWA • SAFE</div>
+      <p style="font-size:14px;line-height:1.6;color:#cbd5e1;max-width:340px;margin:20px 0;">Offline-first tracker for POS agents.<br>Real profit. No data loss when electricity cuts.<br>Works without internet.</p>
+      <button id="POS-WELCOME-GETSTARTED" style="width:min(320px,100%);padding:16px;background:#4f46e5;color:#fff;border:0;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(79,70,229,.4);">Get Started →</button>
+      <div style="font-size:11px;color:#64748b;margin-top:16px;">Trial starts when you tap, not on visit<br>3-Day Trial + 2-Day Grace</div>
+    `;
+    document.body.appendChild(overlay);
+    document.getElementById('POS-WELCOME-GETSTARTED').onclick=function(){
+      try{ localStorage.setItem('pos_welcome_completed','true'); }catch(e){}
+      overlay.remove();
+      // Also tell React welcome is done
+      try{ localStorage.setItem('pos_welcome_shown','true'); }catch(e){}
+    };
+  }
+  // Show after DOM ready, and re-show if React removes it before Get Started tapped
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded', createWelcome);
+  } else {
+    createWelcome();
+  }
+  // Guard: if React removes overlay before Get Started, re-create it
+  setInterval(function(){
+    try{
+      if(localStorage.getItem('pos_welcome_completed')!=='true' && !document.getElementById('POS-WELCOME-OVERLAY')){
+        createWelcome();
+      }
+    }catch(e){}
+  }, 1000);
+})();
+</script>
 </body></html>
