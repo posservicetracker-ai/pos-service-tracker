@@ -6042,4 +6042,95 @@ Attachment: ${Ve} report attached locally.`,Za=`mailto:${Ef.trim()}?subject=${en
   <script>(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if(((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host)||u.protocol==="mailto:"||u.protocol==="tel:"||u.protocol==="sms:"){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 </script>
+
+<script>
+// TRIAL INDICATOR FIX - Visible during trial, installable during trial
+(function(){
+  function showTrialIndicator(){
+    var start = parseInt(localStorage.getItem('pos_trial_start') || localStorage.getItem('pst_trial_start') || '0');
+    if(!start) return;
+    var paid = localStorage.getItem('pos_paid')==='true';
+    if(paid) return;
+    var elapsedDays = (Date.now() - start) / (1000*60*60*24);
+    if(elapsedDays > 5) return; // expired
+    var daysLeft = Math.max(0, 3 - elapsedDays);
+    var hoursLeft = Math.floor((3 - elapsedDays)*24);
+    var minsLeft = Math.floor(((3 - elapsedDays)*24*60) % 60);
+    var isGrace = elapsedDays > 3;
+    
+    var existing = document.getElementById('trial-indicator-fixed');
+    if(existing) existing.remove();
+    
+    var bar = document.createElement('div');
+    bar.id='trial-indicator-fixed';
+    bar.style.cssText='position:relative;width:100%;background:#0f172a;color:#fff;padding:10px 16px;font-family:system-ui;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9999;';
+    if(isGrace){
+      bar.style.background='#92400e';
+      bar.innerHTML='<span><span style="background:#fff;color:#92400e;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:900;margin-right:8px;">GRACE</span>Trial ended — '+Math.ceil(5-elapsedDays)+' day grace left • Pay ₦2,500 to keep data</span><button onclick="window.payWithPaystack && window.payWithPaystack()" style="background:#fff;color:#92400e;border:0;padding:6px 14px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer;">Pay Now</button>';
+    } else {
+      bar.innerHTML='<span><span style="background:#fbbf24;color:#000;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:900;margin-right:8px;">TRIAL</span>Trial active — '+Math.floor(daysLeft)+'d '+hoursLeft%24+'h '+minsLeft+'m left</span><button onclick="window.location.href=\'./index.html#pricing\'" style="background:#fbbf24;color:#000;border:0;padding:6px 14px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer;">Upgrade</button>';
+    }
+    // Insert at top of body
+    if(document.body.firstChild){
+      document.body.insertBefore(bar, document.body.firstChild);
+    } else {
+      document.body.appendChild(bar);
+    }
+  }
+  // Show after load and every minute
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded', showTrialIndicator);
+  } else {
+    showTrialIndicator();
+  }
+  setInterval(showTrialIndicator, 60000);
+})();
+</script>
+
+<script>
+// INSTALL BUTTON FIX - Make installable during trial
+(function(){
+  function showInstallBar(){
+    var bar = document.getElementById('pwa-install-bar');
+    if(!bar) return;
+    // Always show during trial, not just when beforeinstallprompt fires
+    bar.style.display='flex';
+    bar.style.position='fixed';
+    bar.style.bottom='0';
+    bar.style.left='0';
+    bar.style.right='0';
+    bar.style.zIndex='99999';
+  }
+  // Show install bar after 2 seconds
+  setTimeout(showInstallBar, 2000);
+  // Also listen for beforeinstallprompt
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    window.deferredPrompt = e;
+    showInstallBar();
+    var btn = document.getElementById('pwaInstallBtn');
+    if(btn){
+      btn.onclick = function(){
+        if(window.deferredPrompt){
+          window.deferredPrompt.prompt();
+          window.deferredPrompt.userChoice.then(function(choice){
+            console.log(choice.outcome);
+            window.deferredPrompt = null;
+          });
+        } else {
+          alert('To install: On phone, tap browser menu > Add to Home Screen. On laptop, click Install icon in address bar.');
+        }
+      };
+    }
+  });
+  // Close button
+  var closeBtn = document.getElementById('closeInstallBar');
+  if(closeBtn){
+    closeBtn.onclick = function(){ 
+      var bar = document.getElementById('pwa-install-bar');
+      if(bar) bar.style.display='none';
+    };
+  }
+})();
+</script>
 </body></html>
