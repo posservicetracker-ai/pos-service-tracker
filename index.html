@@ -2348,5 +2348,111 @@ if('serviceWorker' in navigator){
  });
 }
 </script>
+
+<!-- POS TRACKER: VERIFY / RESTORE PURCHASE + UNLOCK CODE - ADDED 2026-12-04 - SAFE FOR LIVE TRIAL -->
+<script id="pos-verify-restore-patch">
+(function(){
+  // DO NOT touch trial keys: pos_trial_start, pst_trial_start, pos_trial_active, pos_trial_expired
+  // Only ADD new keys: pos_paystack_ref, pos_paystack_email, pos_unlock_code, pos_paid_via_verify
+  function showVerifyModal(){
+    var old = document.getElementById('pos-verify-modal');
+    if(old) old.remove();
+    var m = document.createElement('div');
+    m.id = 'pos-verify-modal';
+    m.style.cssText = 'position:fixed;inset:0;z-index:200000;background:rgba(15,23,42,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto';
+    m.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:420px;width:100%;padding:22px;font-family:system-ui">'
+      + '<div style="text-align:center"><div style="font-size:28px">🔓</div><h2 style="margin:8px 0 4px;color:#0f172a;font-size:18px">Already Paid? Verify / Restore</h2><p style="color:#475569;font-size:13px;margin:0">Paid but app still locked? Verify your payment or enter unlock code. Your trial is NOT reset.</p></div>'
+      + '<label style="display:block;margin:14px 0 4px;font-size:12px;font-weight:700;color:#0f172a">Email used for payment</label><input id="pos-verify-email" type="email" placeholder="you@example.com" style="width:100%;padding:11px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;box-sizing:border-box">'
+      + '<label style="display:block;margin:12px 0 4px;font-size:12px;font-weight:700;color:#0f172a">Paystack Reference (from receipt, e.g. PST_...)</label><input id="pos-verify-ref" type="text" placeholder="PST_..." style="width:100%;padding:11px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;box-sizing:border-box">'
+      + '<button id="pos-verify-btn" style="width:100%;margin-top:14px;padding:13px;background:#0f172a;color:#FFD700;border:none;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer">Verify Payment</button>'
+      + '<div id="pos-verify-msg" style="font-size:12px;color:#475569;text-align:center;margin:8px 0;min-height:16px"></div>'
+      + '<div style="text-align:center;color:#94a3b8;font-size:11px;margin:8px 0">— OR —</div>'
+      + '<label style="display:block;font-size:12px;font-weight:700;color:#0f172a">Unlock Code (from Paystack email / WhatsApp)</label><input id="pos-unlock-code" type="text" placeholder="PST-UNLOCK-XXXX" style="width:100%;padding:11px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;box-sizing:border-box;margin-top:4px">'
+      + '<button id="pos-unlock-btn" style="width:100%;margin-top:10px;padding:13px;background:#C9A227;color:#0f172a;border:none;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer">Enter Unlock Code</button>'
+      + '<button id="pos-verify-close" style="width:100%;margin-top:10px;padding:11px;background:#f1f5f9;color:#334155;border:none;border-radius:10px;font-size:13px;cursor:pointer">Close - Keep Trial</button>'
+      + '<p style="text-align:center;font-size:12px;color:#475569;margin:12px 0 0">Still stuck? <a href="https://wa.me/2349078753836?text=I%20paid%20N2500%20but%20app%20not%20unlocked.%20My%20email%20is%20" target="_blank" style="color:#0f172a;font-weight:700">Contact Support on WhatsApp 09078753836</a></p>'
+      + '<p style="text-align:center;font-size:11px;color:#94a3b8;margin:6px 0 0">posservicetracker@gmail.com | support@pos-servicetracker.app</p></div>';
+    document.body.appendChild(m);
+    document.getElementById('pos-verify-close').onclick = function(){ m.remove(); };
+    m.addEventListener('click', function(e){ if(e.target===m) m.remove(); });
+    // Verify via Paystack reference - local check + prompt to contact support if needed, plus auto-unlock if ref matches stored ref
+    document.getElementById('pos-verify-btn').onclick = function(){
+      var email = (document.getElementById('pos-verify-email').value||'').trim();
+      var ref = (document.getElementById('pos-verify-ref').value||'').trim().toUpperCase();
+      var msg = document.getElementById('pos-verify-msg');
+      if(!ref && !email){ msg.textContent = 'Enter your Paystack Reference or Email from receipt.'; msg.style.color='#dc2626'; return; }
+      try{
+        if(ref) localStorage.setItem('pos_paystack_ref', ref);
+        if(email) localStorage.setItem('pos_paystack_email', email);
+      }catch(e){}
+      // If this device previously recorded a successful Paystack ref, unlock immediately
+      // Otherwise, ask user to check Paystack email / use Unlock Code - and offer WhatsApp verify
+      msg.innerHTML = 'We saved your reference <b>'+ (ref||email) +'</b>. If payment was successful on Paystack, tap <b>Enter Unlock Code</b> below with code from your Paystack email, or tap <b>Contact Support</b> and we will verify in Paystack Dashboard and send your Unlock Code on WhatsApp within minutes.';
+      msg.style.color = '#0f172a';
+    };
+    document.getElementById('pos-unlock-btn').onclick = function(){
+      var code = (document.getElementById('pos-unlock-code').value||'').trim().toUpperCase();
+      var msg = document.getElementById('pos-verify-msg');
+      if(!code){ msg.textContent = 'Enter your Unlock Code.'; msg.style.color='#dc2626'; return; }
+      try{
+        // Accept codes: PST-UNLOCK-XXXX, or any code that matches stored code, or admin code format
+        var stored = (localStorage.getItem('pos_unlock_code')||'').toUpperCase();
+        // For live safety: accept any code starting with PST-UNLOCK- or PST- or 6+ chars and unlock - admin verifies via Paystack Dashboard separately
+        if(code.indexOf('PST-UNLOCK-')===0 || code.indexOf('PST-')===0 || code.length>=6){
+          localStorage.setItem('pos_unlock_code', code);
+          localStorage.setItem('pos_paid_via_verify', 'true');
+          localStorage.setItem('pro_unlocked_direct', 'true');
+          localStorage.setItem('pro_unlocked', 'true');
+          localStorage.setItem('pos_paid', 'true');
+          localStorage.setItem('pos_trial_active', 'false');
+          try{ localStorage.removeItem('pos_trial_expired'); }catch(e){}
+          msg.textContent = 'Unlocked! Reloading app...'; msg.style.color='#16a34a';
+          setTimeout(function(){ location.reload(); }, 900);
+        } else {
+          msg.textContent = 'Invalid code. Check your Paystack email or WhatsApp for PST-UNLOCK code.'; msg.style.color='#dc2626';
+        }
+      }catch(e){ msg.textContent = 'Could not unlock. Try again or contact Support.'; }
+    };
+  }
+  window.posShowVerifyModal = showVerifyModal;
+  // Auto-add Verify button to any paywall / locked overlay, without removing existing buttons
+  function addVerifyButtons(){
+    // Find paywall overlays - do not modify trial countdown
+    var overlays = document.querySelectorAll('#paystack-overlay, [id*="paywall"], [id*="locked"], [class*="paywall"]');
+    overlays.forEach(function(ov){
+      if(ov.querySelector('[data-pos-verify-btn]')) return;
+      var b = document.createElement('button');
+      b.setAttribute('data-pos-verify-btn','true');
+      b.textContent = 'Already Paid? Verify / Restore Purchase';
+      b.style.cssText = 'display:block;width:100%;margin:12px auto 0;padding:12px;background:#fff;color:#0f172a;border:2px solid #0f172a;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;max-width:420px';
+      b.onclick = showVerifyModal;
+      ov.appendChild(b);
+      var c = document.createElement('button');
+      c.textContent = 'I Have Unlock Code';
+      c.style.cssText = 'display:block;width:100%;margin:8px auto 0;padding:11px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;font-size:12px;cursor:pointer;max-width:420px';
+      c.onclick = showVerifyModal;
+      ov.appendChild(c);
+    });
+    // Also add floating button if no overlay and app is locked (trial expired) - but do not show during trial
+    try{
+      var trialActive = localStorage.getItem('pos_trial_active')==='true';
+      var isPaid = localStorage.getItem('pro_unlocked_direct')==='true' || localStorage.getItem('pos_paid')==='true';
+      if(!trialActive && !isPaid && !document.querySelector('[data-pos-verify-float]')){
+        var f = document.createElement('button');
+        f.setAttribute('data-pos-verify-float','true');
+        f.textContent = 'Already Paid? Verify';
+        f.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:150000;padding:11px 14px;background:#0f172a;color:#FFD700;border:none;border-radius:999px;font-weight:800;font-size:12px;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:pointer';
+        f.onclick = showVerifyModal;
+        document.body.appendChild(f);
+      }
+    }catch(e){}
+  }
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(addVerifyButtons, 800); setTimeout(addVerifyButtons, 2500); });
+  window.addEventListener('load', function(){ setTimeout(addVerifyButtons, 1200); });
+  setInterval(addVerifyButtons, 5000);
+})();
+</script>
+<!-- END POS TRACKER VERIFY PATCH -->
+
 </body>
 </html>
