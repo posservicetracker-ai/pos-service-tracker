@@ -6350,6 +6350,33 @@ if('serviceWorker' in navigator){
   });
 }
 </script>
-
+<script id="final-loading-fix">
+(function(){
+  function killLoading(){
+    try{
+      document.querySelectorAll('div,span,p').forEach(el=>{
+        if(el.textContent && el.textContent.includes('Loading dashboard') && el.textContent.length<300){
+          el.style.display='none';
+          if(el.parentElement) el.parentElement.style.display='none';
+          const root=document.getElementById('root');
+          if(root){ root.style.display=''; root.style.visibility='visible'; root.style.opacity='1'; }
+        }
+      });
+    }catch(e){}
+  }
+  let a=0; const iv=setInterval(()=>{ killLoading(); a++; if(a>40) clearInterval(iv); },700);
+  document.addEventListener('click', function(e){
+    const t=e.target;
+    if(t && t.textContent && t.textContent.includes('Get Started')){
+      localStorage.setItem('pos_welcome_completed','true');
+      localStorage.setItem('pos_final_welcome_done','true');
+      localStorage.setItem('showWelcome','false');
+      setTimeout(killLoading,200);
+      setTimeout(()=>{ killLoading(); location.reload(); },900);
+    }
+  }, true);
+  window.addEventListener('load', ()=>{ setTimeout(killLoading,500); });
+})();
+</script>
 
 </body></html>
