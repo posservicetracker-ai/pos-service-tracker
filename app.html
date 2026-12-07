@@ -28,13 +28,16 @@ try {
   localStorage.setItem('pos_paid_features_seen','true');
 } catch(e) {}
 </script>
+<style id="welcome-shows">
+/* Welcome screen must show - do NOT hide it */
+#welcome-screen, [data-welcome], .welcome-screen { display: block !important; }
 </style>
 <!-- FIX: Auto-click Get Started REMOVED - Welcome must wait for user tap -->
 <script id="welcome-no-auto-click">
   // Welcome screen stays until user taps Get Started - core feature
   // No auto-click, no auto-advance
 </script>
-<script src="https://js.paystack.co/v1/inline.js" crossorigin="anonymous"></script></script>
+<script src="https://js.paystack.co/v1/inline.js" crossorigin="anonymous"></script>
 <script id="paystack-referral">
 (function(){
   try{
