@@ -48,7 +48,7 @@ try {
   
   window.addEventListener('load', function(){
     setTimeout(function(){
-      var isPro=localStorage.getItem('pro_unlocked_direct')==='true' || localStorage.getItem('pro_unlocked')==='true' || (localStorage.getItem('pos_trial_active')==='true' && (Date.now() - parseInt(localStorage.getItem('pos_trial_start' || localStorage.getItem('pst_trial_start')||'0')) < 3*24*60*60*1000);
+      var isPro=localStorage.getItem('pro_unlocked_direct')==='true' || localStorage.getItem('pro_unlocked')==='true' || (localStorage.getItem('pos_trial_active')==='true' && (Date.now() - parseInt(localStorage.getItem('pos_trial_start') || localStorage.getItem('pst_trial_start') || '0')) < 3*24*60*60*1000);
       var myCode=localStorage.getItem('pos_my_ref_code');
       var refBy=localStorage.getItem('pos_referred_by')||'';
       
@@ -204,8 +204,7 @@ try {
   // 3-Day Trial Logic
   var TRIAL_DAYS = 3;
   var TRIAL_MS = TRIAL_DAYS * 24 * 60 * 60 * 1000;
-  var start = localStorage.getItem('pos_trial_start' || localStorage.getItem('pst_trial_start');
-  if(!start){ start = Date.now().toString(); localStorage.setItem('pos_trial_start' || localStorage.getItem('pst_trial_start', start); }
+var start = localStorage.getItem('pos_trial_start') || localStorage.getItem('pst_trial_start');  if(!start){ start = Date.now().toString(); localStorage.setItem('pos_trial_start' || localStorage.getItem('pst_trial_start', start); }
   var startMs = parseInt(start,10);
   var now = Date.now();
   var elapsed = now - startMs;
