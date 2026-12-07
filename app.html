@@ -204,7 +204,7 @@ try {
   // 3-Day Trial Logic
   var TRIAL_DAYS = 3;
   var TRIAL_MS = TRIAL_DAYS * 24 * 60 * 60 * 1000;
-var start = localStorage.getItem('pos_trial_start') || localStorage.getItem('pst_trial_start');  if(!start){ start = Date.now().toString(); localStorage.setItem('pos_trial_start' || localStorage.getItem('pst_trial_start', start); }
+  var start = localStorage.getItem('pos_trial_start') || localStorage.getItem('pst_trial_start');  if(!start){ start = Date.now().toString(); localStorage.setItem('pos_trial_start', start); localStorage.setItem('pst_trial_start', start); }
   var startMs = parseInt(start,10);
   var now = Date.now();
   var elapsed = now - startMs;
