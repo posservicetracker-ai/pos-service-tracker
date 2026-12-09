@@ -1,5 +1,5 @@
 // Service Worker - POS Service Tracker - caches segmented files for offline
-const CACHE='pos-service-tracker-v2.17-auto-agent-logo-opening';
+const CACHE='pos-service-tracker-v2.19-agent-cash';
 const CORE=[
   './','./index.html','./manifest.json','./app-logo.jpg',
   './core/01-persistence.js','./core/02-balance-engine.js','./core/03-charge-rules.js','./core/04-backup-manager.js','./core/05-error-boundary.js','./core/06-offline-manager.js',
