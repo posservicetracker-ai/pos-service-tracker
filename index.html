@@ -38,6 +38,7 @@
 #root input,#root select,#root button{max-width:100%;box-sizing:border-box}
 html,body{width:100%;overflow-x:hidden}
 /* Phone menu - prevent clustering */ @media(max-width:480px){ .top-nav-menu{display:flex;flex-wrap:wrap;gap:6px;justify-content:center} .top-nav-menu button{font-size:11px!important;padding:6px 8px!important;flex:1 1 30%} } .top-nav-menu{display:flex;gap:8px;flex-wrap:wrap} </style>
+<script id="loader-failsafe">setTimeout(function(){var l=document.getElementById('critical-loader'); if(l) l.remove(); var b=document.getElementById('bottom-nav'); if(b) b.style.display='flex';}, 5000);</script>
 </head>
 <body>
 <div id="offline-badge" class="offline-no">● Offline Ready</div>
