@@ -181,7 +181,8 @@ function loadScriptIsolated(src,name){
     }catch(e){ console.error('Transactions isolated crash maintaining structure', e); }
   };
 
-  const renderReports = () => { try{ ReportsUI.render(root, state); bindNav(); }catch(e){ console.error('Reports crash isolated maintaining structure', e); } };
+  const renderReports = () => { try{ ReportsUI.render(root, state); bindNav(); }catch(e){ console.error('Reports error', e); } };
+  window._renderReports = renderReports;
   const renderSettings = () => {
     try{
       SettingsUI.render(root, state, (opening)=>{
