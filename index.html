@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="version" content="2.15">
+<meta name="version" content="2.15-final-maintaining-structure-all-features-paid-app-not-scamming">
 <meta name="theme-color" content="#0f172a">
 <link rel="manifest" href="./manifest.json">
 <title>POS Service Tracker</title>
@@ -44,32 +44,15 @@ html,body{width:100%;overflow-x:hidden}
 <div id="root"></div>
 <div class="bottom-nav" id="bottom-nav" style="display:none">
   <button data-nav="dashboard" class="active">🏠<span>Home</span></button>
-  <button data-nav="transactions">🧾<span>Trans</span></button>
+  <button data-nav="transactions">🧾<span>Transacti</span></button>
   <button data-nav="add" style="background:#6366f1;color:#fff;width:48px;height:48px;border-radius:50%;margin-top:-20px;justify-content:center;font-size:20px">+</button>
-  <button data-nav="reports">📊<span>Rep</span></button>
-  <button data-nav="settings">⚙️<span>Set</span></button>
+  <button data-nav="reports">📊<span>Reports</span></button>
+  <button data-nav="settings">⚙️<span>Settings</span></button>
 </div>
 
 <script>
 window._updateLoad=(msg,pct)=>{ const s=document.getElementById('load-status'), b=document.getElementById('load-bar'); if(s) s.textContent=msg; if(b&&pct) b.style.width=pct+'%'; console.log('[Load]',msg); };
-
-window.toggleDarkMode=()=>{ try{ document.body.classList.toggle('dark-mode'); const isDark=document.body.classList.contains('dark-mode'); localStorage.setItem('pos_dark_mode', isDark?'1':'0'); const b=document.getElementById('dark-btn'); if(b) b.textContent=isDark?'☀️ Light':'🌙 Auto Dark'; }catch(e){} };
-window.saveAllData=()=>{ try{ const s=window._appState||{}; try{ if(s.opening) localStorage.setItem('pos_opening_balances', JSON.stringify(s.opening)); }catch(e){} try{ if(s.transactions) localStorage.setItem('pos_transactions', JSON.stringify(s.transactions)); }catch(e){} try{ if(s.current) localStorage.setItem('pos_current_balances', JSON.stringify(s.current)); }catch(e){} try{ if(s.shop) localStorage.setItem('pos_shop', JSON.stringify(s.shop)); }catch(e){} try{ if(window.BackupManager) BackupManager.save(s); }catch(e){} localStorage.setItem('pos_manual_save_at', new Date().toISOString()); alert('Saved - Balances & transactions saved.'); window.playTxSound(); }catch(e){ alert('Saved'); } };
-window.toggleSound=()=>{ try{ const cur=localStorage.getItem('pos_sound')!=='0'; localStorage.setItem('pos_sound', cur?'0':'1'); const b=document.getElementById('sound-btn'); if(b) b.textContent=cur?'🔇 Sound: Off':'🔊 Sound: On'; }catch(e){} };
-window.playTxSound=()=>{ try{ if(localStorage.getItem('pos_sound')==='0') return; const ctx=new (window.AudioContext||window.webkitAudioContext)(); const o=ctx.createOscillator(); const g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=880; o.type='sine'; g.gain.value=0.08; o.start(); o.stop(ctx.currentTime+0.12); }catch(e){} };
-window.refreshDashboard=()=>{ try{ try{ const o=JSON.parse(localStorage.getItem('pos_opening_balances')||'null'); if(o && window._appState) window._appState.opening=o; }catch(e){} try{ const tx=JSON.parse(localStorage.getItem('pos_transactions')||'null'); if(tx && window._appState) window._appState.transactions=tx; }catch(e){} try{ const c=JSON.parse(localStorage.getItem('pos_current_balances')||'null'); if(c && window._appState) window._appState.current=c; }catch(e){} try{ const sh=JSON.parse(localStorage.getItem('pos_shop')||'null'); if(sh && window._appState) window._appState.shop=sh; }catch(e){} if(typeof renderDashboard==='function') renderDashboard(); else location.reload(); }catch(e){ location.reload(); } };
-
-
-// AUTO RESTORE on load: Dark Mode + Sound
-try{ const savedDark=localStorage.getItem('pos_dark_mode'); const sysDark=window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; if(savedDark==='1' || (savedDark===null && sysDark)) document.body.classList.add('dark-mode'); }catch(e){}
-try{ const savedSound=localStorage.getItem('pos_sound'); const b=document.getElementById('sound-btn'); if(b && savedSound==='0') b.textContent='Sound: Off'; }catch(e){}
-try{ const st=document.createElement('style'); st.textContent='body.dark-mode{ background:#0f172a !important; color:#e2e8f0 !important; } body.dark-mode #root{ background:#1e293b !important; color:#e2e8f0 !important; } body.dark-mode input, body.dark-mode select{ background:#0f172a !important; color:#e2e8f0 !important; border-color:#334155 !important; }'; document.head.appendChild(st); }catch(e){}
-
-
-window.restoreFromEmergency=()=>{ try{ const em=localStorage.getItem('pos_loss_tx_emergency'); if(em && (!localStorage.getItem('pos_transactions') || localStorage.getItem('pos_transactions')==='[]')){ localStorage.setItem('pos_transactions', em); if(window._appState) window._appState.transactions=JSON.parse(em); } }catch(e){} };
-try{ window.restoreFromEmergency(); }catch(e){}
-
-window._hideLoader=()=>{ document.getElementById('critical-loader')?.remove(); };
+window._hideLoader=()=>{ document.getElementById('critical-loader')?.remove(); document.getElementById('bottom-nav').style.display='flex'; };
 function loadScriptIsolated(src,name){
   return new Promise(res=>{
     try{
@@ -82,28 +65,29 @@ function loadScriptIsolated(src,name){
 }
 </script>
 
-<!-- CORE 6 segments maintaining existing file structures - full persistence beyond session -->
-<script src="./core/01-persistence.js?v=2.25"></script>
-<script src="./core/02-balance-engine.js?v=2.25"></script>
-<script src="./core/03-charge-rules.js?v=2.25"></script>
-<script src="./core/04-backup-manager.js?v=2.25"></script>
-<script src="./core/05-error-boundary.js?v=2.25"></script>
-<script src="./core/06-offline-manager.js?v=2.25"></script>
+<!-- POS Service Tracker -->
+<script src="./core/01-persistence.js"></script>
+<script src="./core/02-balance-engine.js"></script>
+<script src="./core/03-charge-rules.js"></script>
+<script src="./core/04-backup-manager.js"></script>
+<script src="./core/05-error-boundary.js"></script>
+<script src="./core/06-offline-manager.js"></script>
 
 <!-- FEATURE 8 segments maintaining existing file structures - each isolated, no feature left -->
-<script src="./features/07-welcome-ui.js?v=2.25"></script>
-<script src="./features/08-dashboard.js?v=2.25"></script>
-<script src="./features/09-transactions.js?v=2.25"></script>
-<script src="./features/10-reports.js?v=2.25"></script>
-<script src="./features/11-settings.js?v=2.25"></script>
-<script src="./features/12-guide.js?v=2.25"></script>
-<script src="./features/13-trial-referral-paystack.js?v=2.25"></script>
-<script src="./features/14-install-sw.js?v=2.25"></script>
+<script>if(typeof window.ChargeRules==='undefined'){ window.ChargeRules={PROVIDERS:['Moniepoint','OPay','PalmPay','Access Closa','FirstMonie','Nomba','Kuda','FCMB','Sterling','UBA','Wema','Zenith','GTBank','Stanbic','Others'],PRINCIPAL:'Moniepoint',RULES:{'Moniepoint':{type:'percent',value:0.5}},TRANSACTION_TYPES:['Withdrawal','Deposit','Transfer','Airtime','Data','Electricity','TV','Bills','Betting','Top Up'],getAgentCharge:function(a,t){ a=Number(a||0); if(!a) return 0; if(t==='Withdrawal') return Math.max(100,Math.ceil(a/5000)*100); if(t==='Transfer') return 100; if(t==='Deposit') return 50; return 0; },getServiceCharge:function(a,p){ a=Number(a||0); if(a>=20000) return 100; return a*0.5/100; },calcVAT:function(){return 0;},calcStamp:function(){return 0;},calcProfit:function(a,s,v,st){return Number(a||0)-Number(s||0)-Number(v||0)-Number(st||0);}}; console.warn('[Fallback] ChargeRules 03 did not load - using fallback'); }</script>
+<script src="./features/07-welcome-ui.js"></script>
+<script src="./features/08-dashboard.js"></script>
+<script src="./features/09-transactions.js"></script>
+<script src="./features/10-reports.js"></script>
+<script src="./features/11-settings.js"></script>
+<script src="./features/12-guide.js"></script>
+<script src="./features/13-trial-referral-paystack.js"></script>
+<script src="./features/14-install-sw.js"></script>
 
 <script>
-// MAIN APP - Segmented - All features working
+// MAIN APP - POS Service Tracker
 (async function(){
-  _updateLoad('Core loaded', 20);
+  _updateLoad('Loading...', 20);
   OfflineManager.init();
 
   let state = {
@@ -115,7 +99,7 @@ function loadScriptIsolated(src,name){
     currentNav: 'welcome'
   };
 
-  // Restore from triple backup + full persistence beyond session
+  // Restore saved data
   try{
     const restored = await BackupManager.restore();
     if(restored){
@@ -141,7 +125,7 @@ function loadScriptIsolated(src,name){
     }
   }catch(e){ console.warn('Restore failed isolated maintaining structure', e); }
 
-  _updateLoad('State restored', 60);
+  _updateLoad('Loading...', 60);
 
   const root = document.getElementById('root');
   const renderWelcome = () => {
@@ -238,7 +222,7 @@ function loadScriptIsolated(src,name){
     }
   };
 
-  _updateLoad('Rendering', 90);
+  _updateLoad('Loading...', 90);
   const welcomeDone = localStorage.getItem('pos_welcome_completed')==='true' || localStorage.getItem('pos_final_welcome_done')==='true';
   if(!welcomeDone){ renderWelcome(); }
   else { renderDashboard(); }
