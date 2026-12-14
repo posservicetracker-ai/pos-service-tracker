@@ -1,107 +1,148 @@
 # POS Service Tracker
 
-> **Offline-first tracker for POS agents in Nigeria that survives sudden shutdown.**
-> Track Airtime, Data, Transfer, Withdrawal, Deposit, Bills & Electricity in one place — even offline.
-> No more paper book. No more lost profit.
+**Digital Cashbook for POS Agents**
 
-🌐 **Live:** https://posservicetracker-ai.github.io/pos-service-tracker/
-📱 **Install:** Open site → Add to Home Screen → Opens as standalone app with gold logo
+POS Service Tracker is an offline-first cashbook for POS agents in Nigeria. It records
+withdrawals, deposits, transfers, airtime, data, electricity, TV, bills, betting and
+top-ups, and keeps Cash on Hand, E-float, Profit, VAT and Stamp Duty correct even if the
+phone shuts down suddenly.
 
----
-
-## 🚀 What’s New (Premium Landing)
-
-- **Gold POS Logo** in sticky header (original app logo)
-- **Real App Screenshots** — Dashboard, Daily Entry, Reports, Logo (no filename text)
-- **3 Days Trial + 2 Days Grace** — Starts only when user taps Start Trial, amber countdown
-- **Mobile Perfect** — 390px viewport = 390px scroll, 0px overflow, 100/100 visual, 44px touch targets
-- **Admin Password Hidden** — No visible default, placeholder only
-- **Professional Copy** — No unprofessional notes, no duplications
+Live site: https://posservicetracker-ai.github.io/pos-service-tracker/
 
 ---
 
-## ✨ Features
+## What the app does
 
-- **Offline-First** — Works without data. Auto-save on every transaction.
-- **Survives Shutdown** — Phone off, app killed, electricity cut, battery dead — data restored on launch.
-- **CBN Single Provider Compliant** — Effective April 1, 2026. CBN Single Provider selector: **Moniepoint, OPay, PalmPay, FirstMonie, Nomba, UBA, Access Closa, Kuda + Others** (14 + Others).
-- **Auto VAT & Stamp Duty** — VAT = Fee × 7.5% only for Transfer. No VAT for Airtime, Data, Deposit, Bills, Withdrawal.
-- **Daily Profit Report** — Profit, charges, VAT, stamp duty, cash + e-float balance at a glance.
-- **Install in 10 Secs** — PWA, no Play Store needed. Standalone display, auto-fit desktop / tablet / phone.
-- **Electricity Safe** — No data loss when electricity cuts light or phone dies.
+- **Daily Opening** — enter Opening Cash and Opening E-float each morning. Saving it
+  updates Current balances at once, without a reload.
+- **Transactions** — phone-first entry with Auto and Manual charge modes for Agent
+  Charge and Service Charge. Manual entries stick; Auto refills from the charge rules.
+- **Dashboard** — Current Cash, Current E-float, Total Current and Today's Profit at
+  the top, plus a short menu: Home / Trans / Sum / Rep / Set / Guide.
+- **Reports** — daily, weekly and monthly summaries.
+- **Start New Day** — clears today only and resets Opening and Closing to ₦0.
+  Yesterday's records are kept.
+- **Data safety** — auto-save, recovery and refresh that keep saved transactions.
+  Only **Delete All Data** removes everything.
+- **Installable** — install as an app (PWA) from the landing page, or continue in
+  the browser.
 
----
+## Providers and transaction types
 
-## 💳 Pricing
+- **15 providers**, including Moniepoint, OPay, PalmPay, Access Closa, FirstMonie,
+  Nomba, Kuda, FCMB, Sterling, UBA, Wema, Zenith, GTBank, Stanbic and Others, plus
+  a custom provider option.
+- **11 transaction types**: Withdrawal, Deposit, Transfer, Airtime, Data,
+  Electricity, TV, Bills, Betting, Top Up, Transfer to Agent.
 
-| Plan | Price | Notes |
-|------|-------|-------|
-| **Lifetime** | **₦2,500 one-time** | Flat, no subscription |
-| **Referral Earn** | **₦400 per sale** | Via Moniepoint within 24h after verification |
-| **Free Trial** | 3 days full + 2 days grace | Starts only on Start Trial tap |
+## How charges work
 
-**Pay with Paystack** — Secure. `https://js.paystack.co/v1/inline.js`. Buyer pays ₦2,500 → queue `pos_paystack_queue` → status `pending_moniepoint_payout`.
+- **Agent Charge** — what the agent earns on a transaction.
+- **Service Charge** — what the provider charges. It comes out of E-float.
+- **Profit = Agent Charge − Service Charge − VAT − Stamp Duty.**
+- **VAT** applies only where the rules say so. Withdrawal, Deposit, Airtime, Data
+  and Bills Payment carry no VAT and no Stamp Duty.
+- **Moniepoint withdrawal rule** — 0.5% for ₦1,000 to below ₦20,000, and ₦100 flat
+  from ₦20,000 (CBN flat charge).
+- **Example** — Withdrawal ₦10,000, Moniepoint, Auto: Agent ₦200, Service ₦50,
+  Profit ₦150.
 
-Refund Policy: **No refund after successful activation and installation. Refund after verification of non-activation within 5 days.**
+## Cash-flow rule
 
----
+Where the Agent Charge goes depends on its own mode:
 
-## 🤝 Become a Marketer - Earn ₦400 / Sale
+| Agent Charge mode | Goes to |
+| --- | --- |
+| Auto | E-float |
+| Manual | Cash on Hand |
 
-Anyone can become a marketer — POS agent or not.
+The Service Charge always comes out of E-float. VAT and Stamp Duty come out of
+Cash on Hand. The Total never changes because of the mode — only the split
+between Cash and E-float changes.
 
-- Self-register in 1 minute — auto-generates code `POS+5 chars`
-- WhatsApp share auto-injects code `?ref=CODE`
-- Storage: `pos_marketers`, `pos_code_account_map` synced with Main App
-- **Marketer Dashboard** — Sales × ₦400, Leaderboard, live tracking
-- **Admin Dashboard** — Payout tracker, Mark Paid, Export CSV, password hidden
-- Paid directly to your **Moniepoint** account within 24h
+**Example** — Opening Cash ₦500,000, E-float ₦300,000, Withdrawal ₦10,000,
+Agent ₦200, Service ₦50, Profit ₦150:
 
-**How marketers run (internal):** Field system Mon-Fri — Ring Road, Ugbowo clusters, QR demo. **Not public on landing.**
+| Mode | Cash | E-float | Total |
+| --- | --- | --- | --- |
+| Auto — Agent to E-float | ₦490,000 | ₦310,150 | ₦800,150 |
+| Manual — Agent to Cash | ₦490,200 | ₦309,950 | ₦800,150 |
 
----
+## Trial and pricing
 
-## 📲 How to Use
+- **3-day free trial**, plus 2 days grace. The trial starts only when the user taps
+  **Start Trial**.
+- **Lifetime access: ₦2,500** (one-time payment).
+- Payment is handled through Paystack on the landing page.
 
-1. **Try:** Open live site → Tap Start Trial → 3 days full + 2 days grace countdown
-2. **Install:** Tap Download App / Add to Home Screen → Opens as standalone PWA with gold logo
-3. **Track:** Add transactions daily — Airtime, Data, Transfer, Withdrawal, Deposit, Bills & Electricity
-4. **Check Profit:** View daily profit, charges, VAT, e-float, cash balance
-5. **Pay:** After grace → Paywall → Pay ₦2,500 via Paystack → Lifetime access
+## Marketer program
 
----
+- Marketers are not POS agents. Registration stays on the landing page and the
+  admin dashboard — not inside the agent app.
+- Marketer codes follow the format **POS + 5 characters**.
+- Marketers earn **₦400 per sale**.
+- A visitor who arrives with a marketer link (`?ref=CODE`) is forwarded to the app
+  with the same code, so the sale is recorded against that marketer.
 
-## 📂 Files in this Repo
+## Files in this update
 
-| File | What it is |
-|------|------------|
-| `index.html` | Premium landing — Header with logo, Hero, Screenshots, Pricing, Become Marketer, Dashboards, Privacy/Terms |
-| `app.html` | Main App — Paystack sale + PWA install + 3+2 grace logic |
-| `manifest.json` | PWA manifest — Makes app installable, standalone, gold logo icons |
-| `service-worker.js` | Offline cache — `pos-tracker-v1` |
-| `app-logo.jpg` | Gold terminal original app logo |
-| `marketer-register.html` | Public — Marketer self-registration (auto code) |
-| `marketing-codes.html` | Private / Admin Only — Password protected |
+```
+index.html                  Landing page (Privacy Policy and Terms of Use included)
+app.html                    Main app
+service-worker.js           Offline support and cache
+core/
+  01-persistence.js         Saving and loading data
+  02-balance-engine.js      Cash, E-float, Total and the cash-flow rule
+  03-charge-rules.js        Agent and Service charge rules
+  04-backup-manager.js      Backup and restore
+  06-offline-manager.js     Offline handling and shutdown safety
+features/
+  07-welcome-ui.js          Welcome screen
+  08-dashboard.js           Dashboard and Daily Opening
+  09-transactions.js        Transaction entry and summary
+  10-reports.js            Reports
+  11-settings.js            Settings
+  12-guide.js              In-app guide
+  13-trial-referral-paystack.js   Trial, referral and Paystack
+  14-install-sw.js          Install prompt and service worker wiring
+marketer-register.html      Marketer registration (linked from the landing page)
+marketing-codes.html        Admin dashboard and code generator (kept private, unlinked)
+```
 
----
+The app is segmented on purpose: each file owns one job, so one fault does not
+take down the whole app. Keep the folder and file names exactly as shown —
+all lower-case, no spaces, no `(1)`.
 
-## 🔧 Tech Setup
+## Uploading to GitHub Pages
 
-- **Paystack Live:** Replace `YOUR_PUBLIC_KEY` with `pk_live_...` in `index.html` and `app.html`
-- **GA4:** Replace `G-XXXXXXXXXX` with real ID or remove
-- **PWA Installable:** Requires HTTPS (GitHub Pages provides), manifest + service worker + 192/512 icons
-- **Storage Keys:** `pos_trial_start` / `pst_trial_start` synced, `pos_marketers`, `pos_code_account_map`, `pos_paystack_queue`
+1. Open the repository on GitHub.
+2. For each file you are updating: **delete the old file first, then upload the
+   new one.** Do not upload over a file, and do not upload a file named with
+   `(1)` or a capital letter.
+3. Wait 2–3 minutes for GitHub Pages to pick up the change.
 
----
+## Testing after an upload
 
-## 📞 Official
+1. Open a **brand-new Incognito window**.
+2. Hard refresh with **Ctrl + Shift + R**.
+3. Check the landing page: header, logo, Get Started, Privacy Policy and
+   Terms of Use.
+4. Check the app: Welcome screen with Cash / E-float / Profit cards and
+   **Continue to Dashboard**.
+5. Check the Dashboard: **Save Today's Opening** updates the top balances at
+   once, with no reload.
+6. Check Transactions: ₦10,000 Withdrawal, Moniepoint, both charges Auto —
+   the Transaction Summary shows Agent ₦200, Service ₦50, Profit ₦150.
 
-- 📧 Email: posservicetracker@gmail.com
-- 💬 WhatsApp: 09078753836 — https://wa.me/2349078753836
-- 📘 Facebook: https://www.facebook.com/share/19oKRkWZEB/ (share code 19oKRkWZEB)
-- 📸 Instagram: https://instagram.com/posservicetracker.official
-- ▶️ YouTube: https://www.youtube.com/@posservicetracker.official
+## Privacy and Terms
 
-Built in Nigeria, for Nigerian POS agents. **Offline-first. No internet needed. No data loss when electricity cuts light.**
+- The app works offline. Transaction data stays on the device.
+- The Privacy Policy and Terms of Use are on the landing page (`index.html`).
 
-© POS Service Tracker
+## Support
+
+- **WhatsApp:** 0907 875 3836
+- **Email:** posservicetracker@gmail.com
+- **Facebook:** POS Service Tracker
+- **Instagram:** @posservicetracker.official
+- **YouTube:** @posservicetracker.official
