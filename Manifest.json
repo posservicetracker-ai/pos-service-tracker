@@ -1,0 +1,17 @@
+{
+ "name": "POS Service Tracker - Users Guide (8 Pages)",
+ "short_name": "Users Guide",
+ "description": "The original 8-page POS Service Tracker Users Guide.",
+ "start_url": "./pos-service-tracker-users-guide-original.html",
+ "display": "standalone",
+ "background_color": "#08142A",
+ "theme_color": "#08142A",
+ "icons": [
+  {
+   "src": "app-logo.jpg",
+   "sizes": "512x512",
+   "type": "image/jpeg",
+   "purpose": "any"
+  }
+ ]
+}
