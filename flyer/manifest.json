@@ -1,0 +1,1 @@
+{"name": "POS Service Tracker Flyer", "short_name": "POS Flyer", "start_url": "./pos-service-tracker-flyer.html", "display": "standalone", "background_color": "#08142A", "theme_color": "#08142A", "icons": [{"src": "app-logo.jpg", "sizes": "512x512", "type": "image/jpeg"}]}
