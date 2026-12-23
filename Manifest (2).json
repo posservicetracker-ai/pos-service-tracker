@@ -1,0 +1,17 @@
+{
+ "name": "POS Service Tracker \u2014 Marketers Users Guide",
+ "short_name": "Marketers Guide",
+ "description": "Earn \u20a6400 per sale. Register, share Link + Code, check your sales.",
+ "start_url": "./marketers-users-guide.html",
+ "display": "standalone",
+ "background_color": "#08142A",
+ "theme_color": "#08142A",
+ "icons": [
+  {
+   "src": "app-logo.jpg",
+   "sizes": "512x512",
+   "type": "image/jpeg",
+   "purpose": "any"
+  }
+ ]
+}
