@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POS Service Tracker - Marketer Demo Edition</title>
+<meta name="description" content="Demo Edition for marketers to show buyers. Sample data only.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#F4F6F9;color:#0B1B33}
+header{background:#08142A;color:#fff;padding:14px;text-align:center;border-bottom:4px solid #FFD400}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;white-space:nowrap}
+.logo-row img{width:44px;height:44px;min-width:44px;border-radius:10px;object-fit:cover;border:2px solid #FFD400}
+.logo-row h1{margin:0;font-size:22px;letter-spacing:.3px;white-space:nowrap}
+.sub{margin:3px auto 0;text-align:center;font-size:11.5px;opacity:.9}
+.sub2{margin:3px auto 0;text-align:center;color:#FFD400;font-weight:800;font-size:11.5px}
+.demo{background:#FFD400;color:#08142A;text-align:center;font-weight:800;padding:10px 12px;font-size:14px}
+.presenter{background:#fff;border-bottom:1px solid #E2E8F0;text-align:center;padding:10px;font-size:14px}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 130px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:12px;border:0;border-radius:10px;background:#E2E8F0;font-weight:800;cursor:pointer}.tabs button.active{background:#08142A;color:#FFD400}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px rgba(0,0,0,.07);margin-bottom:12px}
+.big{font-size:34px;font-weight:800;margin:4px 0}.muted{color:#64748B;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border:1px solid #E2E8F0;border-radius:12px;padding:12px}.stat span{font-size:12px;color:#64748B}.stat b{font-size:20px;display:block;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #EEE;text-align:left}
+label{font-weight:700;font-size:13px}input,select{width:100%;padding:13px;border:2px solid #D9E1EC;border-radius:10px;font-size:16px;margin:6px 0 10px}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#FFD400;color:#08142A;font-weight:800;cursor:pointer}
+button.sec{background:#08142A;color:#fff}.ghost{background:#EFF6FF;color:#08142A}
+.buybar{position:fixed;left:0;right:0;bottom:0;background:#08142A;color:#fff;padding:12px;border-top:4px solid #FFD400}
+.buybar .inner{max-width:760px;margin:0 auto}.buybar input{background:#fff;text-transform:uppercase}
+.small{font-size:13px;color:#475569}footer{text-align:center;font-size:13px;color:#64748B;padding:16px}
+@media(max-width:420px){.logo-row h1{font-size:18px}.logo-row img{width:36px;height:36px;min-width:36px}.big{font-size:28px}}
+</style></head><body>
+<header><div class="logo-row"><img src="app-logo.jpg" alt="POS Service Tracker logo" onerror="this.style.display='none'"><h1>POS SERVICE TRACKER</h1></div><p class="sub">Digital Cashbook for POS Agent</p><p class="sub2">MARKETER DEMO EDITION</p></header>
+<div class="demo">DEMO EDITION - Sample data for demonstration only. No real money is recorded.</div>
+<div class="presenter" id="presenter">Presented by Your Marketer - Ask for their Code.</div>
+<div class="wrap">
+<div class="tabs"><button id="tD" class="active" onclick="tab('d')">Dashboard</button><button id="tT" onclick="tab('t')">Transaction</button><button id="tR" onclick="tab('r')">Reports</button></div>
+
+<div id="pD">
+<div class="card"><span class="muted">TOTAL CURRENT BALANCE</span><div class="big">&#8358;190,088.75</div><span class="muted">Cash + E-float across all terminals</span></div>
+<div class="grid"><div class="card"><span class="muted">TODAY'S PROFIT</span><div class="big" style="color:#0A7A2E">&#8358;88.75</div></div><div class="card"><span class="muted">OPENING TODAY</span><div style="margin-top:6px"><b>Cash:</b> &#8358;120,000.00<br><b>E-float:</b> &#8358;70,000.00</div></div></div>
+<div class="card"><h2 style="margin:0 0 8px">E-float per Terminal</h2><div class="grid"><div class="stat"><span>PalmPay</span><b>&#8358;70,000.00</b></div><div class="stat"><span>OPay</span><b>&#8358;50,000.00</b></div><div class="stat"><span>Moniepoint</span><b>&#8358;10,088.75</b></div><div class="stat"><span>Other Terminals</span><b>&#8358;0.00</b></div></div></div>
+<div class="card"><h2 style="margin:0 0 8px">Today's Sample Transactions</h2><table><tr><th>Type</th><th>Amount</th><th>Profit</th></tr><tr><td>Transfer</td><td>&#8358;10,000</td><td>&#8358;88.75</td></tr><tr><td>Withdrawal</td><td>&#8358;5,000</td><td>&#8358;0.00</td></tr><tr><td>Airtime</td><td>&#8358;2,000</td><td>&#8358;0.00</td></tr></table><p class="small">In the full app, your real transactions appear here and are saved offline.</p></div>
+</div>
+
+<div id="pT" style="display:none">
+<div class="card"><h2 style="margin:0 0 8px">Try a Transaction (Demo)</h2>
+<label>TYPE</label><select id="dtype"><option>Withdrawal</option><option>Deposit</option><option selected>Transfer</option><option>Airtime</option><option>Data</option><option>Bills</option></select>
+<label>PROVIDER</label><select id="dprov"><option>Moniepoint</option><option>OPay</option><option>PalmPay</option></select>
+<label>AMOUNT (&#8358;)</label><input id="damt" type="number" value="10000">
+<button onclick="calcDemo()">Calculate Charge &amp; Profit</button>
+<p id="calcOut" class="small" style="margin-top:10px"></p>
+<p class="small">In Demo, transactions are <b>not saved</b>. In the full app they are saved offline, even if the network fails.</p></div>
+</div>
+
+<div id="pR" style="display:none">
+<div class="card"><h2 style="margin:0 0 8px">Daily Summary (Sample)</h2><table><tr><th>Item</th><th>Amount</th></tr><tr><td>Total Sales Today</td><td>3</td></tr><tr><td>Total Profit Today</td><td>&#8358;88.75</td></tr><tr><td>Closing Balance</td><td>&#8358;190,088.75</td></tr></table></div>
+<div class="card"><h2 style="margin:0 0 8px">By Provider (Sample)</h2><table><tr><th>Provider</th><th>E-float</th></tr><tr><td>Moniepoint</td><td>&#8358;10,088.75</td></tr><tr><td>OPay</td><td>&#8358;50,000.00</td></tr><tr><td>PalmPay</td><td>&#8358;70,000.00</td></tr></table></div>
+<div class="card"><h2 style="margin:0 0 8px">By Transaction Type (Sample)</h2><table><tr><th>Type</th><th>Count</th></tr><tr><td>Transfer</td><td>1</td></tr><tr><td>Withdrawal</td><td>1</td></tr><tr><td>Airtime</td><td>1</td></tr></table></div>
+</div>
+
+<div class="card"><h2 style="margin:0 0 8px">Become a Marketer</h2><p class="small">Share the link + your Code. Earn <b>&#8358;400 per sale</b>. Paid within 24 hours after confirmed payment. Check your sales in the Marketers Dashboard.</p><button class="ghost" onclick="window.open('https://posservicetracker-ai.github.io/pos-service-tracker/marketers.html','_blank')">Open Marketers Dashboard</button></div>
+<footer>WhatsApp: 0907 875 3836 &bull; Email: posservicetracker@gmail.com<br>Developed by Raphael Animam &bull; Built from feedback from POS agents</footer>
+</div>
+
+<div class="buybar"><div class="inner"><b>Buy Full App - &#8358;2,500 Once for Lifetime</b> &bull; 3-Day Free Trial<br><label style="color:#fff">MARKETER CODE</label><input id="mcode" placeholder="e.g. POSRSW24"><button onclick="buyWithCode()">Buy With This Code</button><p class="small" style="color:#CBD5E1;margin:6px 0 0">Buyer must enter this Code at checkout or the sale cannot be traced. Marketer earns &#8358;400 per sale.</p></div></div>
+
+<script>
+function getParam(n){try{return new URLSearchParams(location.search).get(n)||''}catch(e){return ''}}
+var code=(getParam('code')||'').toUpperCase(); var name=getParam('name')||'';
+if(code){document.getElementById('presenter').innerHTML='Presented by Marketer Code: <b>'+code+'</b>'+(name?' ('+name+')':'')+' - Ask this marketer for the Buy link.'; document.getElementById('mcode').value=code;}
+else{document.getElementById('mcode').value='';}
+function tab(t){['d','t','r'].forEach(function(k){document.getElementById('p'+k.toUpperCase()).style.display=(k===t?'block':'none');document.getElementById('t'+k.toUpperCase()).classList.toggle('active',k===t);});}
+function calcDemo(){var amt=Number(document.getElementById('damt').value||0); var type=document.getElementById('dtype').value; var charge=type==='Transfer'?Math.round(amt*0.008875*100)/100:0; document.getElementById('calcOut').innerHTML='<b>'+type+' - &#8358;'+amt.toLocaleString()+'</b><br>Sample charge: <b>&#8358;'+charge.toLocaleString()+'</b><br>This is a demo calculation. The full app applies your provider charge rules automatically.';}
+function buyWithCode(){var c=(document.getElementById('mcode').value||'').trim().toUpperCase(); if(!c){alert('Enter the Marketer Code first. Ask your marketer for their Code.');return;} document.getElementById('mcode').value=c; var url='https://posservicetracker-ai.github.io/pos-service-tracker/?code='+encodeURIComponent(c); window.open(url,'_blank');}
+</script></body></html>
