@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketers Dashboard - POS Service Tracker</title>
+<meta name="description" content="Marketers independently monitor their referral sales.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#F4F6F9;color:#0B1B33}
+header{background:#08142A;color:#fff;padding:16px 14px 12px;text-align:center;border-bottom:4px solid #FFD400}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
+.wrap{max-width:760px;margin:0 auto;padding:14px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 18px rgba(0,0,0,.07);margin-bottom:12px}
+h2{margin:0 0 8px;font-size:18px}label{font-weight:700;font-size:13px}input{width:100%;padding:13px;border:2px solid #D9E1EC;border-radius:10px;font-size:16px;text-transform:uppercase;margin:6px 0 10px}
+input[type=password],input[type=text].normal{text-transform:none}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#FFD400;color:#08142A;font-weight:800;font-size:16px;cursor:pointer}
+button.sec{background:#08142A;color:#fff;margin-top:8px}button.ghost{background:#EEF2F7;color:#08142A}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#F8FAFF;border:1px solid #E3EAF5;border-radius:12px;padding:12px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:#5A6B84}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid #EDF0F5;text-align:left}.pill{padding:4px 9px;border-radius:20px;font-size:12px;font-weight:800}.owed{background:#FFF3CD}.paid{background:#D7F5DE}
+.note{background:#FFF8D6;border:1px solid #FFE28A;border-radius:10px;padding:10px;font-size:13px}.small{font-size:12px;color:#5A6B84}.hide{display:none}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}.tabs button.active{outline:3px solid #08142A}
+footer{text-align:center;padding:12px;font-size:13px;color:#5A6B84}footer b{color:#08142A}
+.sharebox{background:#08142A;color:#fff;border-radius:12px;padding:12px;white-space:pre-wrap;font-size:14px;line-height:1.5}
+</style></head>
+<body>
+<header><h1>POS SERVICE TRACKER</h1><p>Digital Cashbook for POS Agent</p><p style="color:#FFD400;font-weight:800;margin-top:6px">MARKETERS DASHBOARD • Earn ₦400 per sale</p></header>
+<div class="wrap">
+<div class="card note"><b>Rule:</b> Sale only counts if buyer enters your code. Link alone is NOT enough. Always share <b>Link + Code together</b>. Paid within 24 hours after confirmed payment.</div>
+
+<div class="tabs"><button id="tabM" class="active" onclick="showTab('m')">Marketer Login</button><button id="tabA" onclick="showTab('a')">Admin</button></div>
+
+<!-- MARKETER -->
+<div id="panelM">
+<div class="card"><h2>Check Your Sales</h2>
+<label>YOUR MARKETING CODE</label><input id="code" placeholder="e.g. POSRSW24" autocomplete="off">
+<label>PHONE OR EMAIL (for verification)</label><input id="verify" class="normal" placeholder="Phone or email you registered with">
+<button onclick="loadMarketer()">View My Sales</button>
+<button class="ghost" onclick="demo()">Try Demo - POSRAPHK7K</button>
+<p id="mErr" class="small" style="color:#C00"></p>
+<p class="small">Your code is private. This page asks the server for <b>only your code's sales</b>. No other marketer's sales are sent to your phone.</p></div>
+
+<div id="mResult" class="hide">
+<div class="card"><h2 id="mName">—</h2><p class="small" id="mMeta">—</p>
+<div class="grid"><div class="stat"><span>Total Sales</span><b id="mSales">0</b></div><div class="stat"><span>Earned</span><b id="mEarned">₦0</b></div><div class="stat"><span>Paid</span><b id="mPaid">₦0</b></div><div class="stat"><span>Owed To You</span><b id="mOwed" style="color:#0A7A2E">₦0</b></div></div>
+<p class="small" id="mSync">—</p></div>
+<div class="card"><h2>Your Sales</h2><div id="mTable"></div></div>
+<div class="card"><h2>Share & Earn</h2><div class="sharebox" id="shareText"></div>
+<button class="sec" onclick="copyShare()">Copy Share Text + Code</button></div>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="panelA" class="hide">
+<div class="card"><h2>Admin Login</h2><label>ADMIN KEY (stays secret - never share)</label><input id="adminKey" type="password" placeholder="Admin key set in Apps Script">
+<button onclick="loadAdmin()">View All Marketers</button><p id="aErr" class="small" style="color:#C00"></p></div>
+<div id="aResult" class="hide">
+<div class="card"><h2>All Marketers</h2><div id="aTable"></div></div>
+<div class="card"><h2>All Sales</h2><div id="aSales"></div>
+<button class="sec" onclick="exportCSV()">Export CSV</button>
+<p class="small">To mark a sale Paid: open your Google Sheet > Sales sheet > change Status to Paid. Then marketer will see Paid on next refresh.</p></div>
+</div>
+</div>
+
+<footer><b>Website:</b> posservicetracker-ai.github.io/pos-service-tracker/<br>WhatsApp: 0907 875 3836 • Email: posservicetracker@gmail.com<br>@posservicetracker.official</footer>
+</div>
+<script>
+const API = "https://script.google.com/macros/s/AKfycbyCNHECkjJZ-IRugQWPO0kIUDfZ_sufn2bFCsthFsBGlwtUTDJMBbSR3wZmi_NhE3a0fQ/exec";
+const fmt = n => "₦" + Number(n||0).toLocaleString('en-NG');
+function showTab(t){
+ document.getElementById('panelM').classList.toggle('hide', t!=='m');
+ document.getElementById('panelA').classList.toggle('hide', t!=='a');
+ document.getElementById('tabM').classList.toggle('active', t==='m');
+ document.getElementById('tabA').classList.toggle('active', t==='a');
+}
+function demo(){ document.getElementById('code').value='POSRAPHK7K'; loadMarketer(true); }
+async function loadMarketer(isDemo){
+ const code=(document.getElementById('code').value||'').trim().toUpperCase();
+ const verify=(document.getElementById('verify').value||'').trim();
+ document.getElementById('mErr').textContent='';
+ if(!code){ document.getElementById('mErr').textContent='Enter your marketing code.'; return; }
+ // Demo fallback if Sheet / Apps Script is offline - shows seeded data, clearly labelled
+ try{
+   const url = API + "?action=getMarketer&code=" + encodeURIComponent(code) + "&verify=" + encodeURIComponent(verify) + "&t=" + Date.now();
+   const r = await fetch(url); const d = await r.json();
+   if(d.error){ document.getElementById('mErr').textContent = d.error; return; }
+   renderMarketer(d, false);
+ }catch(e){
+   // Offline demo - only for the two known codes, so a marketer cannot guess another code
+   if(code==='POSRAPHK7K'){ renderMarketer({name:'Raphael Animam',code:'POSRAPHK7K',sales:[{date:'2026-12-21',amount:2500,earned:400,status:'Owed'}],totals:{sales:1,earned:400,paid:0,owed:400}}, true); }
+   else if(code==='POSRSW24'){ renderMarketer({name:'Joan Ifeanyi Enu',code:'POSRSW24',sales:[],totals:{sales:0,earned:0,paid:0,owed:0}}, true); }
+   else document.getElementById('mErr').textContent='Cannot reach server. Check network and try again. If problem continues, message Admin on WhatsApp 0907 875 3836.';
+ }
+}
+function renderMarketer(d, offline){
+ document.getElementById('mResult').classList.remove('hide');
+ document.getElementById('mName').textContent = d.name + ' • ' + d.code;
+ document.getElementById('mMeta').textContent = 'Code: ' + d.code + (d.phone? ' • ' + d.phone:'');
+ document.getElementById('mSales').textContent = d.totals.sales;
+ document.getElementById('mEarned').textContent = fmt(d.totals.earned);
+ document.getElementById('mPaid').textContent = fmt(d.totals.paid);
+ document.getElementById('mOwed').textContent = fmt(d.totals.owed);
+ document.getElementById('mSync').textContent = offline ? 'Offline - showing saved demo data. Connect to internet and tap View My Sales again for live Sheet data.' : 'Live from Google Sheet • ' + new Date().toLocaleString();
+ const rows = (d.sales||[]).map(s=>`<tr><td>${s.date||''}</td><td>${fmt(s.amount)}</td><td>${fmt(s.earned)}</td><td><span class="pill ${String(s.status).toLowerCase()==='paid'?'paid':'owed'}">${s.status||'Owed'}</span></td></tr>`).join('') || '<tr><td colspan="4">No sales yet. Share Link + Code.</td></tr>';
+ document.getElementById('mTable').innerHTML = `<table><tr><th>Date</th><th>Sale</th><th>You Earn</th><th>Status</th></tr>${rows}</table>`;
+ document.getElementById('shareText').textContent = `Become a Marketer, Earn ₦400 per referral.\nVisit our website to register: posservicetracker-ai.github.io/pos-service-tracker/\n\nBuy POS Service Tracker - ₦2,500 Lifetime, 3-Day Free Trial.\nIMPORTANT: Enter my code at checkout: ${d.code}\nIf you don't enter my code, I cannot be traced.\nWhatsApp: 0907 875 3836`;
+}
+function copyShare(){ const t=document.getElementById('shareText').textContent; navigator.clipboard.writeText(t).then(()=>alert('Share text copied. Paste in WhatsApp / Facebook.')); }
+async function loadAdmin(){
+ const key=document.getElementById('adminKey').value.trim();
+ if(!key){ document.getElementById('aErr').textContent='Enter admin key.'; return; }
+ try{
+  const r=await fetch(API+"?action=getAdmin&key="+encodeURIComponent(key)+"&t="+Date.now()); const d=await r.json();
+  if(d.error){ document.getElementById('aErr').textContent=d.error; return; }
+  document.getElementById('aResult').classList.remove('hide');
+  document.getElementById('aTable').innerHTML = `<table><tr><th>Code</th><th>Name</th><th>Sales</th><th>Earned</th><th>Owed</th></tr>${d.marketers.map(m=>`<tr><td><b>${m.code}</b></td><td>${m.name}</td><td>${m.sales}</td><td>${fmt(m.earned)}</td><td>${fmt(m.owed)}</td></tr>`).join('')}</table>`;
+  document.getElementById('aSales').innerHTML = `<table><tr><th>Date</th><th>Code</th><th>Amount</th><th>Earned</th><th>Status</th></tr>${d.sales.map(s=>`<tr><td>${s.date}</td><td>${s.code}</td><td>${fmt(s.amount)}</td><td>${fmt(s.earned)}</td><td>${s.status}</td></tr>`).join('')}</table>`;
+  window.__adminData=d;
+ }catch(e){ document.getElementById('aErr').textContent='Cannot reach server. Check Apps Script deployment.'; }
+}
+function exportCSV(){
+ const d=window.__adminData; if(!d) return;
+ let csv='Date,Code,Amount,Earned,Status\n'+d.sales.map(s=>[s.date,s.code,s.amount,s.earned,s.status].join(',')).join('\n');
+ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='marketers-sales.csv'; a.click();
+}
+</script></body></html>
