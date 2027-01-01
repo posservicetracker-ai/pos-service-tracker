@@ -88,6 +88,7 @@ function loadScriptIsolated(src,name){
 <script src="./features/13-trial-referral-paystack.js"></script>
 <script src="./features/14-install-sw.js"></script>
 <script src="./features/15-expenses.js"></script>
+<script src="./features/17-failed.js"></script>
 
 <script>
 // MAIN APP - POS Service Tracker
@@ -181,7 +182,7 @@ function loadScriptIsolated(src,name){
         if(nav==='dashboard') renderDashboard();
         else if(nav==='transactions') renderTransactions();
         else if(nav==='expenses') renderExpenses();
-        else if(nav==='expenses') renderExpenses(); else if(nav==='reports') renderReports();
+        else if(nav==='failed') renderFailed(); else if(nav==='reports') renderReports();
         else if(nav==='settings') renderSettings();
         else if(nav==='guide') renderGuide();
         else if(nav==='summary') renderReports();
@@ -192,7 +193,7 @@ function loadScriptIsolated(src,name){
         const nav=b.getAttribute('data-nav');
         if(nav==='add'){ state.currentNav='transactions'; renderTransactions(); }
         else { state.currentNav=nav; if(nav==='dashboard') renderDashboard(); else if(nav==='transactions') renderTransactions(); else if(nav==='expenses') renderExpenses();
-        else if(nav==='expenses') renderExpenses(); else if(nav==='reports') renderReports(); else if(nav==='settings') renderSettings(); }
+        else if(nav==='failed') renderFailed(); else if(nav==='reports') renderReports(); else if(nav==='settings') renderSettings(); }
         document.querySelectorAll('#bottom-nav button').forEach(x=>x.classList.remove('active'));
         b.classList.add('active');
       };
@@ -236,6 +237,8 @@ function loadScriptIsolated(src,name){
   };
 
   const renderExpenses = () => { try{ ExpensesUI.render(root, state); bindNav(); }catch(e){ console.error('Expenses error', e); } };
+  const renderFailed = () => { try{ FailedUI.render(root, state); bindNav(); }catch(e){ console.error('Failed error', e); } };
+  window._renderFailed = renderFailed;
   window._renderExpenses = renderExpenses;
   const renderReports = (period) => { try{ ReportsUI._period = period || 'daily'; ReportsUI.render(root, state); bindNav(); }catch(e){ console.error('Reports error', e); } };
   window._renderReports = renderReports;
