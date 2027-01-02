@@ -1,0 +1,4 @@
+{
+  "version": "2.17",
+  "notes": "Anonymous usage counter added. No personal data. First open, daily active, trial and paid are counted in your Sheet."
+}
